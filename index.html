@@ -788,6 +788,49 @@
     .prio-normal { color: var(--prio-normal); background: var(--prio-normal-bg); }
     .prio-idea { color: var(--prio-idea); background: var(--prio-idea-bg); }
 
+    .owner-input {
+      flex: 0 0 148px;
+      min-width: 132px;
+    }
+
+    .card-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .owner-pill {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .owner-pill:hover {
+      border-color: var(--brand-start);
+      color: var(--brand-start);
+      background: #eef2ff;
+    }
+
+    .owner-pill.is-missing {
+      border: 1px dashed #f87171;
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .owner-pill.is-missing:hover {
+      background: #fecaca;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
     .card-del-btn {
       border: none;
       background: transparent;
@@ -1249,6 +1292,55 @@
       white-space: pre-wrap;
       word-break: break-word;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .md-owner-missing {
+      display: inline-block;
+      background: rgba(239, 68, 68, 0.24);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: 5px;
+      padding: 0 6px;
+      font-weight: 700;
+    }
+
+    .report-owner-alert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .report-owner-alert.is-ok {
+      background: #ecfdf5;
+      border-bottom-color: #a7f3d0;
+      color: #047857;
+    }
+
+    .btn-fix-owners {
+      border: 1.5px solid #f87171;
+      background: #ffffff;
+      color: #dc2626;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .btn-fix-owners:hover {
+      background: #fee2e2;
+      border-color: #dc2626;
     }
 
     /* Word A4-like Document Preview */
@@ -1720,6 +1812,13 @@
           placeholder="输入新任务卡片，回车即可加入看板..."
           autocomplete="off"
         />
+        <input
+          type="text"
+          id="todoOwnerInput"
+          class="text-input owner-input"
+          placeholder="负责人（选填）"
+          autocomplete="off"
+        />
         <select id="todoStatusSelect" class="select-input" aria-label="初始列">
           <option value="todo">放入：待办</option>
           <option value="doing">放入：进行中</option>
@@ -1913,6 +2012,8 @@
             <span class="preview-meta-text" id="reportMetaStats">等待生成...</span>
           </div>
 
+          <div class="report-owner-alert" id="reportOwnerAlert" role="status" aria-live="polite"></div>
+
           <div class="preview-stage">
             <div class="preview-pane active" id="previewPaneMd">
               <pre class="md-preview-pre" id="reportMdPreview"></pre>
@@ -1949,10 +2050,10 @@
       };
 
       const DEFAULT_TODOS = [
-        { id: 't1', text: '梳理本周核心目标与优先级', completed: true, status: 'done', priority: 'high' },
-        { id: 't2', text: '完成课程脚本核心章节初稿', completed: false, status: 'doing', priority: 'high' },
-        { id: 't3', text: '整理飞书知识库参考资料', completed: false, status: 'todo', priority: 'normal' },
-        { id: 't4', text: '复盘今日工作并更新本周记录', completed: false, status: 'todo', priority: 'idea' }
+        { id: 't1', text: '梳理本周核心目标与优先级', completed: true, status: 'done', priority: 'high', owner: '林晚' },
+        { id: 't2', text: '完成课程脚本核心章节初稿', completed: false, status: 'doing', priority: 'high', owner: '陈默' },
+        { id: 't3', text: '整理飞书知识库参考资料', completed: false, status: 'todo', priority: 'normal', owner: '' },
+        { id: 't4', text: '复盘今日工作并更新本周记录', completed: false, status: 'todo', priority: 'idea', owner: '' }
       ];
 
       const DEFAULT_LOGS = [
@@ -1984,7 +2085,8 @@
           text: String(item.text || ''),
           status,
           completed: status === 'done',
-          priority: PRIO_META[item.priority] ? item.priority : 'normal'
+          priority: PRIO_META[item.priority] ? item.priority : 'normal',
+          owner: typeof item.owner === 'string' ? item.owner.trim() : ''
         };
       }
 
@@ -2028,6 +2130,7 @@
       const exportDocBtn = document.getElementById('exportDocBtn');
       const reportLiveStatsEl = document.getElementById('reportLiveStats');
       const reportMetaStatsEl = document.getElementById('reportMetaStats');
+      const reportOwnerAlertEl = document.getElementById('reportOwnerAlert');
       const previewTabs = document.querySelectorAll('.preview-tab');
       const previewPaneMd = document.getElementById('previewPaneMd');
       const previewPaneWord = document.getElementById('previewPaneWord');
@@ -2051,6 +2154,7 @@
 
       const todoForm = document.getElementById('todoForm');
       const todoInput = document.getElementById('todoInput');
+      const todoOwnerInput = document.getElementById('todoOwnerInput');
       const todoStatusSelect = document.getElementById('todoStatusSelect');
       const todoPrioSelect = document.getElementById('todoPrioSelect');
       const clearCompletedBtn = document.getElementById('clearCompletedBtn');
@@ -2190,6 +2294,18 @@
         renderAll();
       }
 
+      function updateTaskOwner(id) {
+        const target = todos.find(t => t.id === id);
+        if (!target) return;
+        const nextOwner = window.prompt('请输入任务负责人姓名（留空则标记为未填负责人）：', target.owner || '');
+        if (nextOwner === null) return;
+        const cleaned = nextOwner.trim();
+        todos = todos.map(t => (t.id === id ? { ...t, owner: cleaned } : t));
+        saveData(STORAGE_KEYS.todos, todos);
+        renderAll();
+        showToast(cleaned ? `已更新负责人为「${cleaned}」` : '已清空负责人（周报将自动标红提醒）');
+      }
+
       function renderCardHtml(task) {
         const prio = PRIO_META[task.priority] || PRIO_META.normal;
         let buttons = '';
@@ -2210,10 +2326,17 @@
           `;
         }
 
+        const ownerBadge = task.owner
+          ? `<button type="button" class="owner-pill" data-edit-owner="${escapeHtml(task.id)}" title="点击修改负责人">负责人：${escapeHtml(task.owner)}</button>`
+          : `<button type="button" class="owner-pill is-missing" data-edit-owner="${escapeHtml(task.id)}" title="点击补填负责人">⚠ 未填负责人</button>`;
+
         return `
           <article class="task-card" draggable="true" data-task-id="${escapeHtml(task.id)}">
             <div class="task-card-top">
-              <span class="prio-pill ${prio.cls}">${prio.label}</span>
+              <div class="card-meta-badges">
+                <span class="prio-pill ${prio.cls}">${prio.label}</span>
+                ${ownerBadge}
+              </div>
               <button type="button" class="card-del-btn" data-del-task="${escapeHtml(task.id)}" title="删除卡片" aria-label="删除卡片">✕</button>
             </div>
             <div class="task-card-text">${escapeHtml(task.text)}</div>
@@ -2330,6 +2453,32 @@
 
         reportLiveStatsEl.textContent = `${total} 任务 · ${logs.length} 记录`;
 
+        // Count unique included tasks that are missing an owner
+        const includedTaskMap = new Map();
+        if (includeTasks) {
+          doneItems.forEach(item => includedTaskMap.set(item.id, item));
+          doingItems.forEach(item => includedTaskMap.set(item.id, item));
+        }
+        if (includeNextWeek) {
+          doingItems.forEach(item => includedTaskMap.set(item.id, item));
+          todoItems.forEach(item => includedTaskMap.set(item.id, item));
+        }
+        const includedTaskList = Array.from(includedTaskMap.values());
+        const missingOwnerCount = includedTaskList.filter(item => !item.owner).length;
+
+        if (missingOwnerCount > 0) {
+          reportOwnerAlertEl.classList.remove('is-ok');
+          reportOwnerAlertEl.innerHTML = `
+            <span>⚠️ 检测到 <strong>${missingOwnerCount} 项</strong>任务未填写负责人，已在下方周报中自动标红提醒，建议补全后再导出</span>
+            <button type="button" class="btn-fix-owners" data-fix-owners="1">去看板补填 →</button>
+          `;
+        } else {
+          reportOwnerAlertEl.classList.add('is-ok');
+          reportOwnerAlertEl.innerHTML = `<span>✓ 本次周报涉及的任务均已填写负责人，可直接复制或导出</span>`;
+        }
+
+        const formatMdOwner = item => (item.owner ? `（负责人：${item.owner}）` : ' ⚠️ **[未填负责人]**');
+
         // Build Markdown
         const md = [];
         md.push(`# ${title}`);
@@ -2357,7 +2506,7 @@
           if (doneItems.length > 0) {
             doneItems.forEach((item, idx) => {
               const prioLabel = (PRIO_META[item.priority] || PRIO_META.normal).label;
-              md.push(`${idx + 1}. [${prioLabel}] ${item.text}`);
+              md.push(`${idx + 1}. [${prioLabel}] ${item.text}${formatMdOwner(item)}`);
             });
           } else {
             md.push('- 本周暂无已完成交付的任务卡片。');
@@ -2369,7 +2518,7 @@
           if (doingItems.length > 0) {
             doingItems.forEach((item, idx) => {
               const prioLabel = (PRIO_META[item.priority] || PRIO_META.normal).label;
-              md.push(`${idx + 1}. [${prioLabel}] ${item.text}`);
+              md.push(`${idx + 1}. [${prioLabel}] ${item.text}${formatMdOwner(item)}`);
             });
           } else {
             md.push('- 当前暂无正在推进中的任务卡片。');
@@ -2398,7 +2547,7 @@
             nextWeekItems.forEach((item, idx) => {
               const prioLabel = (PRIO_META[item.priority] || PRIO_META.normal).label;
               const statusTag = item.status === 'doing' ? '延续推进' : '计划启动';
-              md.push(`${idx + 1}. [${statusTag} · ${prioLabel}] ${item.text}`);
+              md.push(`${idx + 1}. [${statusTag} · ${prioLabel}] ${item.text}${formatMdOwner(item)}`);
             });
           } else {
             md.push('- 当前所有看板任务已全部闭环，下周将开启新一轮冲刺规划。');
@@ -2410,7 +2559,10 @@
         md.push(`*由「个人效率工作台」自动生成于 ${genTime}*`);
 
         currentReportMd = md.join('\n');
-        reportMdPreviewEl.textContent = currentReportMd;
+        reportMdPreviewEl.innerHTML = escapeHtml(currentReportMd).replace(
+          /⚠️ \*\*\[未填负责人\]\*\*/g,
+          '<span class="md-owner-missing">⚠️ **[未填负责人]**</span>'
+        );
 
         // Build Word Preview HTML (reused for both on-page Word preview and .doc Blob export)
         let wSecIdx = 2;
@@ -2436,7 +2588,10 @@
                       : 'background:#eff6ff;color:#2563eb;'
                   }">${item.status === 'doing' ? '延续推进' : '计划启动'}</span>`
                 : '';
-              return `<li>${idx + 1}. ${statusBadge}<span class="word-inline-badge" style="${badgeColor}">${escapeHtml(prio.label)}</span>${escapeHtml(item.text)}</li>`;
+              const ownerWordBadge = item.owner
+                ? `<span class="word-inline-badge" style="background:#f1f5f9;color:#334155;">负责人：${escapeHtml(item.owner)}</span>`
+                : `<span class="word-inline-badge" style="background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;">⚠ 未填负责人</span>`;
+              return `<li>${idx + 1}. ${statusBadge}<span class="word-inline-badge" style="${badgeColor}">${escapeHtml(prio.label)}</span>${escapeHtml(item.text)} ${ownerWordBadge}</li>`;
             })
             .join('')}</ul>`;
         };
@@ -2684,6 +2839,13 @@ ${wordInnerHtml}
         });
       });
 
+      reportOwnerAlertEl.addEventListener('click', e => {
+        if (e.target.closest('[data-fix-owners]')) {
+          switchView('kanban', todoOwnerInput);
+          showToast('点击任务卡片上的红色「未填负责人」即可快速补填');
+        }
+      });
+
       // Add task
       todoForm.addEventListener('submit', e => {
         e.preventDefault();
@@ -2691,21 +2853,29 @@ ${wordInnerHtml}
         if (!text) return;
         const status = todoStatusSelect.value;
         const priority = todoPrioSelect.value;
+        const owner = todoOwnerInput.value.trim();
         todos.unshift({
           id: 't_' + Date.now(),
           text,
           status,
           completed: status === 'done',
-          priority
+          priority,
+          owner
         });
         saveData(STORAGE_KEYS.todos, todos);
         todoInput.value = '';
+        todoOwnerInput.value = '';
         renderAll();
-        showToast('已添加新任务卡片');
+        showToast(owner ? '已添加新任务卡片' : '已添加任务卡片（未填负责人，周报将自动标红提醒）');
       });
 
-      // Card click delegation (move / delete)
+      // Card click delegation (edit owner / move / delete)
       document.querySelector('.kanban-board').addEventListener('click', e => {
+        const ownerBtn = e.target.closest('[data-edit-owner]');
+        if (ownerBtn) {
+          updateTaskOwner(ownerBtn.getAttribute('data-edit-owner'));
+          return;
+        }
         const delBtn = e.target.closest('[data-del-task]');
         if (delBtn) {
           deleteTask(delBtn.getAttribute('data-del-task'));
