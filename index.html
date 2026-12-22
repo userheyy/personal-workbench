@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人效率工作台</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --bg-card: #ffffff;
+      --bg-hover: #f9f9fb;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+      --border-light: rgba(0, 0, 0, 0.07);
+      --border-medium: rgba(0, 0, 0, 0.12);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --success: #34c759;
+      --warning: #ff9500;
+      --danger: #ff3b30;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.035);
+      --shadow-focus: 0 0 0 3px rgba(0, 113, 227, 0.18);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --transition: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 28px 72px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .header-meta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header-title {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-subtle);
+      padding: 12px 18px;
+      border-radius: 14px;
+      min-width: 240px;
+    }
+
+    .progress-info {
+      flex: 1;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-value {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: rgba(0, 0, 0, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Grid */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-shell {
+        padding: 28px 18px 56px;
+      }
+      .header-title {
+        font-size: 26px;
+      }
+    }
+
+    /* Card */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 26px 26px 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .count-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .panel-subtitle {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* Buttons */
+    .btn-ghost {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 0 16px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--transition), transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Todo Composer */
+    .composer-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      outline: none;
+      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .text-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 14px;
+    }
+
+    .select-input {
+      height: 36px;
+      padding: 0 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .textarea-input {
+      width: 100%;
+      padding: 11px 14px;
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.55;
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* Segmented Control (Apple style) */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+
+    .segmented-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .segmented-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-subtle-danger {
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .btn-subtle-danger:hover {
+      color: var(--danger);
+      background: rgba(255, 59, 48, 0.08);
+    }
+
+    /* Todo List */
+    .todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .todo-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .todo-checkbox {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      border: 1.5px solid #c7c7cc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+      transition: all var(--transition);
+    }
+
+    .todo-item:hover .todo-checkbox {
+      border-color: var(--accent);
+    }
+
+    .todo-item.completed .todo-checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .todo-checkbox svg {
+      width: 12px;
+      height: 12px;
+      stroke: #ffffff;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .todo-item.completed .todo-checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .todo-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .todo-text {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      word-break: break-word;
+      transition: color var(--transition);
+    }
+
+    .todo-item.completed .todo-text {
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+    }
+
+    .todo-delete {
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity var(--transition), background var(--transition), color var(--transition);
+    }
+
+    .todo-item:hover .todo-delete,
+    .todo-delete:focus {
+      opacity: 1;
+    }
+
+    .todo-delete:hover {
+      background: rgba(255, 59, 48, 0.08);
+      color: var(--danger);
+    }
+
+    /* Weekly Work Log */
+    .log-composer {
+      background: var(--bg-subtle);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .log-composer-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .log-composer .select-input {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+    }
+
+    .log-composer .textarea-input {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+    }
+
+    .log-composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .shortcut-hint {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .log-card {
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #ffffff;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .log-card:hover {
+      border-color: var(--border-medium);
+      background: var(--bg-hover);
+    }
+
+    .log-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .log-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .tag-badge {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-progress {
+      color: #0071e3;
+      background: rgba(0, 113, 227, 0.09);
+    }
+
+    .tag-output {
+      color: #1f8b3c;
+      background: rgba(52, 199, 89, 0.12);
+    }
+
+    .tag-meeting {
+      color: #b25c00;
+      background: rgba(255, 149, 0, 0.12);
+    }
+
+    .tag-review {
+      color: #6e3ec7;
+      background: rgba(142, 84, 233, 0.11);
+    }
+
+    .log-time {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .log-delete {
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 3px 7px;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .log-card:hover .log-delete,
+    .log-delete:focus {
+      opacity: 1;
+    }
+
+    .log-delete:hover {
+      color: var(--danger);
+      background: rgba(255, 59, 48, 0.08);
+    }
+
+    .log-body {
+      font-size: 14px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-tertiary);
+      font-size: 13.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(29, 29, 31, 0.92);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header">
+      <div>
+        <div class="header-meta" id="dateMeta">加载日期中...</div>
+        <h1 class="header-title">个人效率工作台</h1>
+      </div>
+      <div class="header-stats" aria-label="今日完成进度">
+        <div class="progress-info">
+          <div class="progress-label-row">
+            <span>今日完成度</span>
+            <span class="progress-value" id="progressText">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="workspace-grid">
+      <!-- 左侧：今日待办清单 -->
+      <article class="panel" aria-labelledby="todoHeading">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title" id="todoHeading">今日待办清单</h2>
+            <span class="count-pill" id="todoCount">0</span>
+          </div>
+          <span class="panel-subtitle">点击条目即可打勾</span>
+        </div>
+
+        <form class="composer-row" id="todoForm">
+          <input
+            type="text"
+            id="todoInput"
+            class="text-input"
+            placeholder="添加一项今日待办..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">添加</button>
+        </form>
+
+        <div class="toolbar-row">
+          <div class="segmented" role="tablist" aria-label="待办筛选">
+            <button type="button" class="segmented-btn active" data-filter="all">全部</button>
+            <button type="button" class="segmented-btn" data-filter="active">待完成</button>
+            <button type="button" class="segmented-btn" data-filter="completed">已完成</button>
+          </div>
+          <button type="button" class="btn-subtle-danger" id="clearCompletedBtn">清理已完成</button>
+        </div>
+
+        <ul class="todo-list" id="todoList"></ul>
+      </article>
+
+      <!-- 右侧：本周工作记录 -->
+      <article class="panel" aria-labelledby="logHeading">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title" id="logHeading">本周工作记录</h2>
+            <span class="count-pill" id="logCount">0</span>
+          </div>
+          <button type="button" class="btn-ghost" id="copySummaryBtn">复制本周周报</button>
+        </div>
+
+        <form class="log-composer" id="logForm">
+          <div class="log-composer-controls">
+            <select id="logDay" class="select-input" aria-label="选择星期">
+              <option value="周一">周一</option>
+              <option value="周二">周二</option>
+              <option value="周三">周三</option>
+              <option value="周四">周四</option>
+              <option value="周五">周五</option>
+              <option value="周六">周六</option>
+              <option value="周日">周日</option>
+            </select>
+            <select id="logTag" class="select-input" aria-label="选择分类">
+              <option value="进展">进展</option>
+              <option value="产出">产出</option>
+              <option value="会议">会议</option>
+              <option value="复盘">复盘</option>
+            </select>
+            <span class="panel-subtitle" id="weekRangeText"></span>
+          </div>
+          <textarea
+            id="logInput"
+            class="textarea-input"
+            placeholder="记录今天的关键推进、阶段产出或复盘思考..."
+          ></textarea>
+          <div class="log-composer-footer">
+            <span class="shortcut-hint">Ctrl / Cmd + Enter 快速保存</span>
+            <button type="submit" class="btn-primary">记录一条</button>
+          </div>
+        </form>
+
+        <div class="log-list" id="logList"></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        todos: 'workbench_todos_v1',
+        logs: 'workbench_weekly_logs_v1'
+      };
+
+      const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      const TAG_CLASS = {
+        '进展': 'tag-progress',
+        '产出': 'tag-output',
+        '会议': 'tag-meeting',
+        '复盘': 'tag-review'
+      };
+
+      const DEFAULT_TODOS = [
+        { id: 't1', text: '梳理本周核心目标与优先级', completed: true },
+        { id: 't2', text: '完成课程脚本核心章节初稿', completed: false },
+        { id: 't3', text: '整理飞书知识库参考资料', completed: false },
+        { id: 't4', text: '复盘今日工作并更新本周记录', completed: false }
+      ];
+
+      const DEFAULT_LOGS = [
+        {
+          id: 'l1',
+          day: '周一',
+          tag: '产出',
+          content: '搭建极简个人效率工作台，统一管理每日待办与本周工作进展。',
+          time: '09:30'
+        },
+        {
+          id: 'l2',
+          day: '周一',
+          tag: '进展',
+          content: '完成本周内容排期确认，明确重点交付节点与素材清单。',
+          time: '14:15'
+        }
+      ];
+
+      let todos = loadData(STORAGE_KEYS.todos, DEFAULT_TODOS);
+      let logs = loadData(STORAGE_KEYS.logs, DEFAULT_LOGS);
+      let currentFilter = 'all';
+      let toastTimer = null;
+
+      // DOM elements
+      const dateMetaEl = document.getElementById('dateMeta');
+      const weekRangeTextEl = document.getElementById('weekRangeText');
+      const progressTextEl = document.getElementById('progressText');
+      const progressFillEl = document.getElementById('progressFill');
+      const todoCountEl = document.getElementById('todoCount');
+      const todoForm = document.getElementById('todoForm');
+      const todoInput = document.getElementById('todoInput');
+      const todoListEl = document.getElementById('todoList');
+      const clearCompletedBtn = document.getElementById('clearCompletedBtn');
+      const filterBtns = document.querySelectorAll('.segmented-btn');
+
+      const logCountEl = document.getElementById('logCount');
+      const logForm = document.getElementById('logForm');
+      const logDaySelect = document.getElementById('logDay');
+      const logTagSelect = document.getElementById('logTag');
+      const logInput = document.getElementById('logInput');
+      const logListEl = document.getElementById('logList');
+      const copySummaryBtn = document.getElementById('copySummaryBtn');
+      const toastEl = document.getElementById('toast');
+
+      function loadData(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback.map(item => ({ ...item }));
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback.map(item => ({ ...item }));
+        } catch (e) {
+          return fallback.map(item => ({ ...item }));
+        }
+      }
+
+      function saveData(key, data) {
+        try {
+          localStorage.setItem(key, JSON.stringify(data));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2000);
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function getWeekNumber(date) {
+        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+      }
+
+      function initDateHeader() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth() + 1;
+        const day = now.getDate();
+        const weekday = WEEKDAYS[now.getDay()];
+        const weekNum = getWeekNumber(now);
+
+        dateMetaEl.textContent = `${year}年${month}月${day}日 · ${weekday} · 第 ${weekNum} 周`;
+        logDaySelect.value = weekday;
+
+        // Calculate Monday ~ Sunday range
+        const diffToMon = (now.getDay() + 6) % 7;
+        const mon = new Date(now);
+        mon.setDate(now.getDate() - diffToMon);
+        const sun = new Date(mon);
+        sun.setDate(mon.getDate() + 6);
+        weekRangeTextEl.textContent = `${mon.getMonth() + 1}/${mon.getDate()} - ${sun.getMonth() + 1}/${sun.getDate()}`;
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderTodos() {
+        const total = todos.length;
+        const done = todos.filter(t => t.completed).length;
+        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        todoCountEl.textContent = total;
+        progressTextEl.textContent = `${done} / ${total}`;
+        progressFillEl.style.width = `${pct}%`;
+
+        const visible = todos.filter(t => {
+          if (currentFilter === 'active') return !t.completed;
+          if (currentFilter === 'completed') return t.completed;
+          return true;
+        });
+
+        if (visible.length === 0) {
+          const emptyText =
+            currentFilter === 'completed'
+              ? '还没有已完成的待办事项'
+              : currentFilter === 'active'
+              ? '今日待办已全部清空'
+              : '暂无待办事项，在上方添加一条吧';
+          todoListEl.innerHTML = `<li class="empty-state">${emptyText}</li>`;
+          return;
+        }
+
+        todoListEl.innerHTML = visible
+          .map(
+            item => `
+            <li class="todo-item ${item.completed ? 'completed' : ''}" data-id="${escapeHtml(item.id)}" role="checkbox" aria-checked="${item.completed}" tabindex="0">
+              <span class="todo-checkbox" aria-hidden="true">
+                <svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.6 10.5 11.5 3.8"></polyline></svg>
+              </span>
+              <div class="todo-content">
+                <div class="todo-text">${escapeHtml(item.text)}</div>
+              </div>
+              <button type="button" class="todo-delete" data-delete-id="${escapeHtml(item.id)}" title="删除" aria-label="删除待办">✕</button>
+            </li>
+          `
+          )
+          .join('');
+      }
+
+      function renderLogs() {
+        logCountEl.textContent = logs.length;
+
+        if (logs.length === 0) {
+          logListEl.innerHTML = `<div class="empty-state">本周还没有工作记录，随时记下你的进展吧</div>`;
+          return;
+        }
+
+        logListEl.innerHTML = logs
+          .map(log => {
+            const tagCls = TAG_CLASS[log.tag] || 'tag-progress';
+            return `
+              <div class="log-card" data-log-id="${escapeHtml(log.id)}">
+                <div class="log-card-top">
+                  <div class="log-badges">
+                    <span class="day-badge">${escapeHtml(log.day)}</span>
+                    <span class="tag-badge ${tagCls}">${escapeHtml(log.tag)}</span>
+                    <span class="log-time">${escapeHtml(log.time)}</span>
+                  </div>
+                  <div class="log-actions">
+                    <button type="button" class="log-delete" data-delete-log="${escapeHtml(log.id)}">删除</button>
+                  </div>
+                </div>
+                <div class="log-body">${escapeHtml(log.content)}</div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // Todo events
+      todoForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const text = todoInput.value.trim();
+        if (!text) return;
+        todos.unshift({
+          id: 't_' + Date.now(),
+          text,
+          completed: false
+        });
+        saveData(STORAGE_KEYS.todos, todos);
+        todoInput.value = '';
+        renderTodos();
+      });
+
+      function toggleTodo(id) {
+        todos = todos.map(t => (t.id === id ? { ...t, completed: !t.completed } : t));
+        saveData(STORAGE_KEYS.todos, todos);
+        renderTodos();
+      }
+
+      todoListEl.addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-delete-id]');
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-delete-id');
+          todos = todos.filter(t => t.id !== id);
+          saveData(STORAGE_KEYS.todos, todos);
+          renderTodos();
+          return;
+        }
+        const item = e.target.closest('.todo-item');
+        if (item) {
+          toggleTodo(item.getAttribute('data-id'));
+        }
+      });
+
+      todoListEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const item = e.target.closest('.todo-item');
+          if (item) {
+            e.preventDefault();
+            toggleTodo(item.getAttribute('data-id'));
+          }
+        }
+      });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter');
+          renderTodos();
+        });
+      });
+
+      clearCompletedBtn.addEventListener('click', () => {
+        const before = todos.length;
+        todos = todos.filter(t => !t.completed);
+        if (todos.length === before) {
+          showToast('没有已完成的待办需要清理');
+          return;
+        }
+        saveData(STORAGE_KEYS.todos, todos);
+        renderTodos();
+        showToast('已清理完成项');
+      });
+
+      // Weekly log events
+      function addLog() {
+        const content = logInput.value.trim();
+        if (!content) return;
+        const now = new Date();
+        const time = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        logs.unshift({
+          id: 'l_' + Date.now(),
+          day: logDaySelect.value,
+          tag: logTagSelect.value,
+          content,
+          time
+        });
+        saveData(STORAGE_KEYS.logs, logs);
+        logInput.value = '';
+        renderLogs();
+        showToast('已保存到本周工作记录');
+      }
+
+      logForm.addEventListener('submit', e => {
+        e.preventDefault();
+        addLog();
+      });
+
+      logInput.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          addLog();
+        }
+      });
+
+      logListEl.addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-delete-log]');
+        if (!delBtn) return;
+        const id = delBtn.getAttribute('data-delete-log');
+        logs = logs.filter(l => l.id !== id);
+        saveData(STORAGE_KEYS.logs, logs);
+        renderLogs();
+      });
+
+      copySummaryBtn.addEventListener('click', async () => {
+        if (logs.length === 0) {
+          showToast('暂无可复制的本周记录');
+          return;
+        }
+        const lines = [`# 本周工作记录（${weekRangeTextEl.textContent}）`, ''];
+        logs.forEach(item => {
+          lines.push(`- **${item.day} · [${item.tag}]** ${item.content}`);
+        });
+        const text = lines.join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('已复制本周周报到剪贴板');
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('已复制本周周报到剪贴板');
+        }
+      });
+
+      initDateHeader();
+      renderTodos();
+      renderLogs();
+    })();
+  </script>
+</body>
+</html>
