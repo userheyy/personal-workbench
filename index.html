@@ -3,32 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>个人效率工作台</title>
+  <title>个人效率工作台 · 彩色敏捷看板</title>
   <style>
     :root {
-      --bg-page: #ffffff;
-      --bg-subtle: #f5f5f7;
-      --bg-card: #ffffff;
-      --bg-hover: #f9f9fb;
-      --text-primary: #1d1d1f;
-      --text-secondary: #6e6e73;
-      --text-tertiary: #86868b;
-      --border-light: rgba(0, 0, 0, 0.07);
-      --border-medium: rgba(0, 0, 0, 0.12);
-      --accent: #0071e3;
-      --accent-hover: #0077ed;
-      --accent-soft: rgba(0, 113, 227, 0.08);
-      --success: #34c759;
-      --warning: #ff9500;
-      --danger: #ff3b30;
-      --radius-lg: 20px;
+      --bg-canvas: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef1f7;
+
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #8b95a5;
+
+      /* Bold Agile Column Colors */
+      --todo-main: #2563eb;
+      --todo-soft: #eff6ff;
+      --todo-border: #bfdbfe;
+
+      --doing-main: #ea580c;
+      --doing-soft: #fff7ed;
+      --doing-border: #fed7aa;
+
+      --done-main: #059669;
+      --done-soft: #ecfdf5;
+      --done-border: #a7f3d0;
+
+      /* Accent & Priority Colors */
+      --brand-start: #4f46e5;
+      --brand-end: #7c3aed;
+      --brand-coral: #f97316;
+      --prio-high: #e11d48;
+      --prio-high-bg: #ffe4e6;
+      --prio-normal: #2563eb;
+      --prio-normal-bg: #dbeafe;
+      --prio-idea: #7c3aed;
+      --prio-idea-bg: #ede9fe;
+
+      --border-light: rgba(17, 24, 39, 0.08);
+      --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.06);
+      --shadow-float: 0 14px 34px rgba(79, 70, 229, 0.24);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.035);
-      --shadow-focus: 0 0 0 3px rgba(0, 113, 227, 0.18);
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --transition: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -38,57 +57,135 @@
     }
 
     html, body {
-      background-color: var(--bg-page);
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
       color: var(--text-primary);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       line-height: 1.5;
-      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(37, 99, 235, 0.11), transparent 34%),
+        radial-gradient(circle at 92% 10%, rgba(249, 115, 22, 0.12), transparent 34%),
+        radial-gradient(circle at 52% 96%, rgba(16, 185, 129, 0.10), transparent 40%);
+      background-attachment: fixed;
     }
 
     .app-shell {
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 44px 28px 72px;
+      padding: 28px 24px 72px;
     }
 
-    /* Header */
-    .header {
+    /* ================= TOP HEADER ================= */
+    .top-bar {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      padding-bottom: 28px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid var(--border-light);
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-card);
+      border-radius: var(--radius-xl);
+      padding: 16px 24px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
     }
 
-    .header-meta {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-tertiary);
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-
-    .header-title {
-      font-size: 32px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .header-stats {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 16px;
-      background: var(--bg-subtle);
-      padding: 12px 18px;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
       border-radius: 14px;
-      min-width: 240px;
+      background: linear-gradient(135deg, var(--brand-start), var(--brand-coral));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sprint-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-start);
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .view-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .view-tab.active {
+      background: #ffffff;
+      color: var(--brand-start);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .top-progress-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      padding: 8px 14px;
+      border-radius: 12px;
+      min-width: 196px;
     }
 
     .progress-info {
@@ -98,21 +195,20 @@
     .progress-label-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .progress-value {
-      font-weight: 600;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
-      height: 5px;
-      background: rgba(0, 0, 0, 0.08);
+      height: 6px;
+      background: rgba(15, 23, 42, 0.08);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -120,38 +216,676 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--todo-main), var(--doing-main), var(--done-main));
       border-radius: 999px;
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Main Grid */
-    .workspace-grid {
+    /* ================= VIEWS ================= */
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= OVERVIEW HOME VIEW ================= */
+    .hero-card {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 28px;
-      align-items: start;
+      grid-template-columns: 1.2fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
     }
 
-    @media (max-width: 880px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-      .app-shell {
-        padding: 28px 18px 56px;
-      }
-      .header-title {
-        font-size: 26px;
-      }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--todo-main) 0%, var(--doing-main) 50%, var(--done-main) 100%);
     }
 
-    /* Card */
-    .panel {
-      background: var(--bg-card);
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand-start);
+      background: #eef2ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--doing-main);
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.18);
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-desc strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Big 「立即专注」 CTA Button */
+    .btn-focus-now {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 220px;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ea580c 100%);
+      box-shadow: var(--shadow-float);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-focus-now:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 18px 38px rgba(79, 70, 229, 0.32);
+      filter: brightness(1.04);
+    }
+
+    .btn-focus-now:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-focus-now svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-focus-now:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-secondary-pill {
+      border: 1.5px solid #e5e7eb;
+      background: #f9fafb;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary-pill:hover {
+      background: #ffffff;
+      border-color: #c7d2fe;
+      color: var(--brand-start);
+    }
+
+    /* Multi-color Donut Chart Panel */
+    .donut-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .donut-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .donut-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .donut-box {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin-bottom: 14px;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-bg-ring {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 18;
+    }
+
+    .donut-seg-doing {
+      fill: none;
+      stroke: var(--doing-main);
+      stroke-width: 18;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .donut-seg-done {
+      fill: none;
+      stroke: var(--done-main);
+      stroke-width: 18;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-pct {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .donut-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .donut-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    /* 3-Column Agile Metrics Strip on Overview */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+    }
+
+    .kpi-card.kpi-todo { border-top: 4px solid var(--todo-main); }
+    .kpi-card.kpi-doing { border-top: 4px solid var(--doing-main); }
+    .kpi-card.kpi-done { border-top: 4px solid var(--done-main); }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .kpi-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .kpi-todo .kpi-tag { color: var(--todo-main); background: var(--todo-soft); }
+    .kpi-doing .kpi-tag { color: var(--doing-main); background: var(--doing-soft); }
+    .kpi-done .kpi-tag { color: var(--done-main); background: var(--done-soft); }
+
+    .kpi-num {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-todo .kpi-num { color: var(--todo-main); }
+    .kpi-doing .kpi-num { color: var(--doing-main); }
+    .kpi-done .kpi-num { color: var(--done-main); }
+
+    .kpi-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ================= KANBAN BOARD VIEW ================= */
+    .kanban-toolbar {
+      background: #ffffff;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: 26px 26px 24px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      outline: none;
+      transition: all var(--transition);
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      height: 42px;
+      padding: 0 14px;
+    }
+
+    .select-input {
+      height: 42px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .textarea-input {
+      width: 100%;
+      padding: 12px 14px;
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.6;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      background: #ffffff;
+      border-color: var(--brand-start);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, var(--brand-start), var(--brand-end));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.22);
+      transition: transform 0.14s ease, filter var(--transition);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* 3-Column Colorful Agile Kanban Grid */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .kanban-col {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+    .kanban-col.col-todo {
+      background: var(--todo-soft);
+      border: 1.5px solid var(--todo-border);
+    }
+
+    .kanban-col.col-doing {
+      background: var(--doing-soft);
+      border: 1.5px solid var(--doing-border);
+    }
+
+    .kanban-col.col-done {
+      background: var(--done-soft);
+      border: 1.5px solid var(--done-border);
+    }
+
+    .kanban-col.drag-over {
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3);
+      transform: scale(1.01);
+    }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed rgba(15, 23, 42, 0.1);
+    }
+
+    .col-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .col-todo .col-dot { background: var(--todo-main); }
+    .col-doing .col-dot { background: var(--doing-main); box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.2); }
+    .col-done .col-dot { background: var(--done-main); }
+
+    .col-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .col-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-todo .col-count { background: var(--todo-main); }
+    .col-doing .col-count { background: var(--doing-main); }
+    .col-done .col-count { background: var(--done-main); }
+
+    .col-clear-btn {
+      border: none;
+      background: rgba(5, 150, 105, 0.12);
+      color: var(--done-main);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+
+    .col-clear-btn:hover {
+      background: rgba(5, 150, 105, 0.22);
+    }
+
+    .kanban-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .task-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px 15px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-left: 4px solid var(--todo-main);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      cursor: grab;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .col-doing .task-card { border-left-color: var(--doing-main); }
+    .col-done .task-card { border-left-color: var(--done-main); }
+
+    .task-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+    }
+
+    .task-card.dragging {
+      opacity: 0.45;
+      cursor: grabbing;
+    }
+
+    .task-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prio-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .prio-high { color: var(--prio-high); background: var(--prio-high-bg); }
+    .prio-normal { color: var(--prio-normal); background: var(--prio-normal-bg); }
+    .prio-idea { color: var(--prio-idea); background: var(--prio-idea-bg); }
+
+    .card-del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all var(--transition);
+    }
+
+    .card-del-btn:hover {
+      background: #ffe4e6;
+      color: #e11d48;
+    }
+
+    .task-card-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .col-done .task-card-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .task-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .move-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .move-btn {
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .move-btn:hover {
+      background: #ffffff;
+      border-color: var(--brand-start);
+      color: var(--brand-start);
+    }
+
+    .move-btn.to-doing:hover {
+      border-color: var(--doing-main);
+      color: var(--doing-main);
+      background: var(--doing-soft);
+    }
+
+    .move-btn.to-done:hover {
+      border-color: var(--done-main);
+      color: var(--done-main);
+      background: var(--done-soft);
+    }
+
+    .drag-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .col-empty {
+      text-align: center;
+      padding: 36px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border: 1.5px dashed rgba(15, 23, 42, 0.12);
+      border-radius: 12px;
+    }
+
+    /* ================= WEEKLY LOG SECTION ================= */
+    .log-panel {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 24px 26px;
     }
 
     .panel-header {
@@ -159,7 +893,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
 
     .panel-title-group {
@@ -170,285 +905,47 @@
 
     .panel-title {
       font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
+      font-weight: 800;
       color: var(--text-primary);
     }
 
     .count-pill {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-subtle);
-      padding: 2px 9px;
+      font-weight: 700;
+      color: var(--brand-start);
+      background: #eef2ff;
+      padding: 2px 10px;
       border-radius: 999px;
-      font-variant-numeric: tabular-nums;
     }
 
-    .panel-subtitle {
-      font-size: 12px;
-      color: var(--text-tertiary);
-    }
-
-    /* Buttons */
     .btn-ghost {
-      border: none;
-      background: transparent;
-      color: var(--accent);
+      border: 1.5px solid #c7d2fe;
+      background: #eef2ff;
+      color: var(--brand-start);
       font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 10px;
       cursor: pointer;
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      transition: background var(--transition), color var(--transition);
+      transition: all var(--transition);
     }
 
     .btn-ghost:hover {
-      background: var(--accent-soft);
+      background: #e0e7ff;
     }
 
-    .btn-primary {
-      border: none;
-      background: var(--accent);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 0 16px;
-      height: 38px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background var(--transition), transform 0.12s ease;
+    .log-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 22px;
+      align-items: start;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    /* Todo Composer */
-    .composer-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .text-input,
-    .select-input,
-    .textarea-input {
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text-primary);
-      background: var(--bg-subtle);
-      border: 1px solid transparent;
-      border-radius: 10px;
-      outline: none;
-      transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
-    }
-
-    .text-input {
-      flex: 1;
-      height: 38px;
-      padding: 0 14px;
-    }
-
-    .select-input {
-      height: 36px;
-      padding: 0 10px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .textarea-input {
-      width: 100%;
-      padding: 11px 14px;
-      resize: vertical;
-      min-height: 76px;
-      line-height: 1.55;
-    }
-
-    .text-input::placeholder,
-    .textarea-input::placeholder {
-      color: var(--text-tertiary);
-    }
-
-    .text-input:focus,
-    .select-input:focus,
-    .textarea-input:focus {
-      background: #ffffff;
-      border-color: var(--accent);
-      box-shadow: var(--shadow-focus);
-    }
-
-    /* Segmented Control (Apple style) */
-    .toolbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: var(--bg-subtle);
-      padding: 3px;
-      border-radius: 9px;
-      gap: 2px;
-    }
-
-    .segmented-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .segmented-btn.active {
-      background: #ffffff;
-      color: var(--text-primary);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    .btn-subtle-danger {
-      border: none;
-      background: transparent;
-      color: var(--text-tertiary);
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 6px;
-      transition: color var(--transition), background var(--transition);
-    }
-
-    .btn-subtle-danger:hover {
-      color: var(--danger);
-      background: rgba(255, 59, 48, 0.08);
-    }
-
-    /* Todo List */
-    .todo-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .todo-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      user-select: none;
-      transition: background var(--transition);
-    }
-
-    .todo-item:hover {
-      background: var(--bg-hover);
-    }
-
-    .todo-checkbox {
-      width: 21px;
-      height: 21px;
-      border-radius: 50%;
-      border: 1.5px solid #c7c7cc;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: #ffffff;
-      transition: all var(--transition);
-    }
-
-    .todo-item:hover .todo-checkbox {
-      border-color: var(--accent);
-    }
-
-    .todo-item.completed .todo-checkbox {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .todo-checkbox svg {
-      width: 12px;
-      height: 12px;
-      stroke: #ffffff;
-      stroke-width: 2.5;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      opacity: 0;
-      transform: scale(0.6);
-      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .todo-item.completed .todo-checkbox svg {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .todo-content {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .todo-text {
-      font-size: 14.5px;
-      color: var(--text-primary);
-      word-break: break-word;
-      transition: color var(--transition);
-    }
-
-    .todo-item.completed .todo-text {
-      color: var(--text-tertiary);
-      text-decoration: line-through;
-    }
-
-    .todo-delete {
-      border: none;
-      background: transparent;
-      color: var(--text-tertiary);
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      transition: opacity var(--transition), background var(--transition), color var(--transition);
-    }
-
-    .todo-item:hover .todo-delete,
-    .todo-delete:focus {
-      opacity: 1;
-    }
-
-    .todo-delete:hover {
-      background: rgba(255, 59, 48, 0.08);
-      color: var(--danger);
-    }
-
-    /* Weekly Work Log */
     .log-composer {
       background: var(--bg-subtle);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 20px;
+      border-radius: 16px;
+      padding: 16px;
     }
 
     .log-composer-controls {
@@ -459,14 +956,14 @@
       flex-wrap: wrap;
     }
 
-    .log-composer .select-input {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-    }
-
+    .log-composer .select-input,
     .log-composer .textarea-input {
       background: #ffffff;
-      border: 1px solid var(--border-light);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
+    .log-composer .select-input {
+      height: 36px;
     }
 
     .log-composer-footer {
@@ -474,11 +971,12 @@
       align-items: center;
       justify-content: space-between;
       margin-top: 10px;
+      gap: 10px;
     }
 
     .shortcut-hint {
       font-size: 11.5px;
-      color: var(--text-tertiary);
+      color: var(--text-muted);
     }
 
     .log-list {
@@ -492,12 +990,12 @@
       border-radius: 14px;
       padding: 14px 16px;
       background: #ffffff;
-      transition: border-color var(--transition), background var(--transition);
+      transition: border-color var(--transition), transform var(--transition);
     }
 
     .log-card:hover {
-      border-color: var(--border-medium);
-      background: var(--bg-hover);
+      border-color: #c7d2fe;
+      transform: translateY(-1px);
     }
 
     .log-card-top {
@@ -517,7 +1015,7 @@
 
     .day-badge {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-primary);
       background: var(--bg-subtle);
       padding: 2px 8px;
@@ -526,53 +1024,32 @@
 
     .tag-badge {
       font-size: 11.5px;
-      font-weight: 500;
-      padding: 2px 8px;
+      font-weight: 700;
+      padding: 2px 9px;
       border-radius: 999px;
     }
 
-    .tag-progress {
-      color: #0071e3;
-      background: rgba(0, 113, 227, 0.09);
-    }
-
-    .tag-output {
-      color: #1f8b3c;
-      background: rgba(52, 199, 89, 0.12);
-    }
-
-    .tag-meeting {
-      color: #b25c00;
-      background: rgba(255, 149, 0, 0.12);
-    }
-
-    .tag-review {
-      color: #6e3ec7;
-      background: rgba(142, 84, 233, 0.11);
-    }
+    .tag-progress { color: #2563eb; background: #dbeafe; }
+    .tag-output { color: #059669; background: #d1fae5; }
+    .tag-meeting { color: #d97706; background: #fef3c7; }
+    .tag-review { color: #7c3aed; background: #ede9fe; }
 
     .log-time {
       font-size: 11.5px;
-      color: var(--text-tertiary);
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
-    }
-
-    .log-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
     }
 
     .log-delete {
       border: none;
       background: transparent;
-      color: var(--text-tertiary);
+      color: var(--text-muted);
       font-size: 12px;
       cursor: pointer;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
       opacity: 0;
-      transition: opacity var(--transition), color var(--transition), background var(--transition);
+      transition: all var(--transition);
     }
 
     .log-card:hover .log-delete,
@@ -581,8 +1058,8 @@
     }
 
     .log-delete:hover {
-      color: var(--danger);
-      background: rgba(255, 59, 48, 0.08);
+      color: #e11d48;
+      background: #ffe4e6;
     }
 
     .log-body {
@@ -593,27 +1070,19 @@
       line-height: 1.6;
     }
 
-    /* Empty State */
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-tertiary);
-      font-size: 13.5px;
-    }
-
     /* Toast */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 28px;
       transform: translateX(-50%) translateY(16px);
-      background: rgba(29, 29, 31, 0.92);
+      background: #111827;
       color: #ffffff;
       font-size: 13px;
-      font-weight: 500;
-      padding: 10px 18px;
+      font-weight: 600;
+      padding: 10px 20px;
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
@@ -624,108 +1093,283 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+      }
+      .kpi-grid,
+      .kanban-board,
+      .log-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: 18px 14px 56px;
+      }
+      .hero-title {
+        font-size: 28px;
+      }
+      .btn-focus-now {
+        width: 100%;
+      }
+      .top-progress-chip {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
   <main class="app-shell">
-    <header class="header">
-      <div>
-        <div class="header-meta" id="dateMeta">加载日期中...</div>
-        <h1 class="header-title">个人效率工作台</h1>
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="5" height="18" rx="1.5"></rect>
+            <rect x="10" y="3" width="5" height="12" rx="1.5"></rect>
+            <rect x="17" y="3" width="5" height="15" rx="1.5"></rect>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-meta" id="dateMeta">加载日期中...</div>
+          <h1 class="brand-title">
+            个人效率工作台
+            <span class="sprint-pill" id="sprintBadge">AGILE KANBAN</span>
+          </h1>
+        </div>
       </div>
-      <div class="header-stats" aria-label="今日完成进度">
-        <div class="progress-info">
-          <div class="progress-label-row">
-            <span>今日完成度</span>
-            <span class="progress-value" id="progressText">0 / 0</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
+
+      <div class="top-controls">
+        <nav class="view-switcher" aria-label="视图切换">
+          <button type="button" class="view-tab active" data-view="overview">数据概览</button>
+          <button type="button" class="view-tab" data-view="kanban">敏捷看板</button>
+        </nav>
+
+        <div class="top-progress-chip" aria-label="任务完成率">
+          <div class="progress-info">
+            <div class="progress-label-row">
+              <span>任务完成率</span>
+              <span class="progress-value" id="progressText">0 / 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
           </div>
         </div>
       </div>
     </header>
 
-    <div style="margin-bottom: 24px;">
-      <button type="button" class="btn-primary" id="startTodayBtn" style="height: 46px; padding: 0 28px; font-size: 16px; border-radius: 12px;" onclick="document.getElementById('todoInput').focus()">开始今天</button>
-    </div>
-
-    <section class="workspace-grid">
-      <!-- 左侧：今日待办清单 -->
-      <article class="panel" aria-labelledby="todoHeading">
-        <div class="panel-header">
-          <div class="panel-title-group">
-            <h2 class="panel-title" id="todoHeading">今日待办清单</h2>
-            <span class="count-pill" id="todoCount">0</span>
+    <!-- ================= VIEW 1: 数据概览首页 ================= -->
+    <section class="view-section active" id="viewOverview" aria-label="数据概览首页">
+      <div class="hero-card">
+        <div>
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="heroSprintText">本周敏捷冲刺进行中</span>
           </div>
-          <span class="panel-subtitle">点击条目即可打勾</span>
+          <h2 class="hero-title" id="heroGreeting">准备好开启高效冲刺了吗？</h2>
+          <p class="hero-desc" id="heroSummary">
+            正在同步你的三列敏捷看板数据...
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-focus-now" id="focusNowBtn">
+              <span>立即专注</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="btn-secondary-pill" id="goLogsBtn">
+              本周工作记录 (<span id="overviewLogCount">0</span>)
+            </button>
+          </div>
         </div>
 
-        <form class="composer-row" id="todoForm">
-          <input
-            type="text"
-            id="todoInput"
-            class="text-input"
-            placeholder="添加一项今日待办..."
-            autocomplete="off"
-          />
-          <button type="submit" class="btn-primary">添加</button>
-        </form>
-
-        <div class="toolbar-row">
-          <div class="segmented" role="tablist" aria-label="待办筛选">
-            <button type="button" class="segmented-btn active" data-filter="all">全部</button>
-            <button type="button" class="segmented-btn" data-filter="active">待完成</button>
-            <button type="button" class="segmented-btn" data-filter="completed">已完成</button>
+        <!-- 本周任务完成率环形图 -->
+        <div class="donut-panel" aria-label="本周任务完成率环形图">
+          <div class="donut-heading">本周任务完成率</div>
+          <div class="donut-sub" id="donutRangeLabel">三列敏捷状态实时分布</div>
+          <div class="donut-box">
+            <svg class="donut-svg" viewBox="0 0 200 200" role="img" aria-label="本周任务完成率环形图">
+              <circle class="donut-bg-ring" cx="100" cy="100" r="76"></circle>
+              <circle
+                class="donut-seg-doing"
+                id="donutDoingArc"
+                cx="100"
+                cy="100"
+                r="76"
+                stroke-dasharray="477.52"
+                stroke-dashoffset="477.52"
+              ></circle>
+              <circle
+                class="donut-seg-done"
+                id="donutDoneArc"
+                cx="100"
+                cy="100"
+                r="76"
+                stroke-dasharray="477.52"
+                stroke-dashoffset="477.52"
+              ></circle>
+            </svg>
+            <div class="donut-center">
+              <div class="donut-pct" id="donutPct">0%</div>
+              <div class="donut-label" id="donutSubText">已完成 0 / 0</div>
+            </div>
           </div>
-          <button type="button" class="btn-subtle-danger" id="clearCompletedBtn">清理已完成</button>
+          <div class="donut-legend">
+            <span><i class="legend-dot" style="background: var(--todo-main);"></i>待办 <b id="legTodo">0</b></span>
+            <span><i class="legend-dot" style="background: var(--doing-main);"></i>进行中 <b id="legDoing">0</b></span>
+            <span><i class="legend-dot" style="background: var(--done-main);"></i>已完成 <b id="legDone">0</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Agile Status Cards -->
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-todo" data-jump-col="todo">
+          <div class="kpi-top">
+            <span class="kpi-name">待办队列</span>
+            <span class="kpi-tag">TO DO</span>
+          </div>
+          <div class="kpi-num" id="kpiTodo">0</div>
+          <div class="kpi-hint">等待启动的任务卡片，点击进入看板</div>
+        </article>
+
+        <article class="kpi-card kpi-doing" data-jump-col="doing">
+          <div class="kpi-top">
+            <span class="kpi-name">正在推进</span>
+            <span class="kpi-tag">IN PROGRESS</span>
+          </div>
+          <div class="kpi-num" id="kpiDoing">0</div>
+          <div class="kpi-hint">当前专注处理中的核心事项</div>
+        </article>
+
+        <article class="kpi-card kpi-done" data-jump-col="done">
+          <div class="kpi-top">
+            <span class="kpi-name">已完成交付</span>
+            <span class="kpi-tag">DONE</span>
+          </div>
+          <div class="kpi-num" id="kpiDone">0</div>
+          <div class="kpi-hint">已顺利闭环的任务成果</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: 三列彩色敏捷看板 ================= -->
+    <section class="view-section" id="viewKanban" aria-label="敏捷看板视图">
+      <!-- Quick Composer -->
+      <form class="kanban-toolbar" id="todoForm">
+        <input
+          type="text"
+          id="todoInput"
+          class="text-input"
+          placeholder="输入新任务卡片，回车即可加入看板..."
+          autocomplete="off"
+        />
+        <select id="todoStatusSelect" class="select-input" aria-label="初始列">
+          <option value="todo">放入：待办</option>
+          <option value="doing">放入：进行中</option>
+          <option value="done">放入：已完成</option>
+        </select>
+        <select id="todoPrioSelect" class="select-input" aria-label="优先级">
+          <option value="normal">常规</option>
+          <option value="high">高优</option>
+          <option value="idea">灵感</option>
+        </select>
+        <button type="submit" class="btn-primary">+ 新建卡片</button>
+      </form>
+
+      <!-- 3-Column Agile Kanban Board -->
+      <div class="kanban-board">
+        <!-- Column 1: 待办 -->
+        <div class="kanban-col col-todo" data-status="todo">
+          <div class="col-header">
+            <div class="col-title-group">
+              <span class="col-dot" aria-hidden="true"></span>
+              <h2 class="col-title">待办</h2>
+              <span class="col-count" id="countTodo">0</span>
+            </div>
+            <span class="drag-hint">可拖拽流转</span>
+          </div>
+          <div class="kanban-cards" id="cardsTodo"></div>
         </div>
 
-        <ul class="todo-list" id="todoList"></ul>
-      </article>
+        <!-- Column 2: 进行中 -->
+        <div class="kanban-col col-doing" data-status="doing">
+          <div class="col-header">
+            <div class="col-title-group">
+              <span class="col-dot" aria-hidden="true"></span>
+              <h2 class="col-title">进行中</h2>
+              <span class="col-count" id="countDoing">0</span>
+            </div>
+            <span class="drag-hint">专注推进</span>
+          </div>
+          <div class="kanban-cards" id="cardsDoing"></div>
+        </div>
 
-      <!-- 右侧：本周工作记录 -->
-      <article class="panel" aria-labelledby="logHeading">
+        <!-- Column 3: 已完成 -->
+        <div class="kanban-col col-done" data-status="done">
+          <div class="col-header">
+            <div class="col-title-group">
+              <span class="col-dot" aria-hidden="true"></span>
+              <h2 class="col-title">已完成</h2>
+              <span class="col-count" id="countDone">0</span>
+            </div>
+            <button type="button" class="col-clear-btn" id="clearCompletedBtn">清理已完成</button>
+          </div>
+          <div class="kanban-cards" id="cardsDone"></div>
+        </div>
+      </div>
+
+      <!-- Weekly Work Log -->
+      <section class="log-panel" aria-labelledby="logHeading">
         <div class="panel-header">
           <div class="panel-title-group">
             <h2 class="panel-title" id="logHeading">本周工作记录</h2>
             <span class="count-pill" id="logCount">0</span>
+            <span class="brand-meta" id="weekRangeText"></span>
           </div>
           <button type="button" class="btn-ghost" id="copySummaryBtn">复制本周周报</button>
         </div>
 
-        <form class="log-composer" id="logForm">
-          <div class="log-composer-controls">
-            <select id="logDay" class="select-input" aria-label="选择星期">
-              <option value="周一">周一</option>
-              <option value="周二">周二</option>
-              <option value="周三">周三</option>
-              <option value="周四">周四</option>
-              <option value="周五">周五</option>
-              <option value="周六">周六</option>
-              <option value="周日">周日</option>
-            </select>
-            <select id="logTag" class="select-input" aria-label="选择分类">
-              <option value="进展">进展</option>
-              <option value="产出">产出</option>
-              <option value="会议">会议</option>
-              <option value="复盘">复盘</option>
-            </select>
-            <span class="panel-subtitle" id="weekRangeText"></span>
-          </div>
-          <textarea
-            id="logInput"
-            class="textarea-input"
-            placeholder="记录今天的关键推进、阶段产出或复盘思考..."
-          ></textarea>
-          <div class="log-composer-footer">
-            <span class="shortcut-hint">Ctrl / Cmd + Enter 快速保存</span>
-            <button type="submit" class="btn-primary">记录一条</button>
-          </div>
-        </form>
+        <div class="log-grid">
+          <form class="log-composer" id="logForm">
+            <div class="log-composer-controls">
+              <select id="logDay" class="select-input" aria-label="选择星期">
+                <option value="周一">周一</option>
+                <option value="周二">周二</option>
+                <option value="周三">周三</option>
+                <option value="周四">周四</option>
+                <option value="周五">周五</option>
+                <option value="周六">周六</option>
+                <option value="周日">周日</option>
+              </select>
+              <select id="logTag" class="select-input" aria-label="选择分类">
+                <option value="进展">进展</option>
+                <option value="产出">产出</option>
+                <option value="会议">会议</option>
+                <option value="复盘">复盘</option>
+              </select>
+            </div>
+            <textarea
+              id="logInput"
+              class="textarea-input"
+              placeholder="记录今天的关键推进、阶段产出或复盘思考..."
+            ></textarea>
+            <div class="log-composer-footer">
+              <span class="shortcut-hint">Ctrl / Cmd + Enter 快速保存</span>
+              <button type="submit" class="btn-primary">记录一条</button>
+            </div>
+          </form>
 
-        <div class="log-list" id="logList"></div>
-      </article>
+          <div class="log-list" id="logList"></div>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -745,12 +1389,17 @@
         '会议': 'tag-meeting',
         '复盘': 'tag-review'
       };
+      const PRIO_META = {
+        high: { label: '高优', cls: 'prio-high' },
+        normal: { label: '常规', cls: 'prio-normal' },
+        idea: { label: '灵感', cls: 'prio-idea' }
+      };
 
       const DEFAULT_TODOS = [
-        { id: 't1', text: '梳理本周核心目标与优先级', completed: true },
-        { id: 't2', text: '完成课程脚本核心章节初稿', completed: false },
-        { id: 't3', text: '整理飞书知识库参考资料', completed: false },
-        { id: 't4', text: '复盘今日工作并更新本周记录', completed: false }
+        { id: 't1', text: '梳理本周核心目标与优先级', completed: true, status: 'done', priority: 'high' },
+        { id: 't2', text: '完成课程脚本核心章节初稿', completed: false, status: 'doing', priority: 'high' },
+        { id: 't3', text: '整理飞书知识库参考资料', completed: false, status: 'todo', priority: 'normal' },
+        { id: 't4', text: '复盘今日工作并更新本周记录', completed: false, status: 'todo', priority: 'idea' }
       ];
 
       const DEFAULT_LOGS = [
@@ -758,7 +1407,7 @@
           id: 'l1',
           day: '周一',
           tag: '产出',
-          content: '搭建极简个人效率工作台，统一管理每日待办与本周工作进展。',
+          content: '升级为三列彩色敏捷看板，支持拖拽与一键流转任务状态。',
           time: '09:30'
         },
         {
@@ -770,22 +1419,71 @@
         }
       ];
 
-      let todos = loadData(STORAGE_KEYS.todos, DEFAULT_TODOS);
+      function normalizeTodo(item) {
+        const status =
+          item.status === 'todo' || item.status === 'doing' || item.status === 'done'
+            ? item.status
+            : item.completed
+            ? 'done'
+            : 'todo';
+        return {
+          id: item.id || 't_' + Math.random().toString(36).slice(2, 8),
+          text: String(item.text || ''),
+          status,
+          completed: status === 'done',
+          priority: PRIO_META[item.priority] ? item.priority : 'normal'
+        };
+      }
+
+      let todos = loadData(STORAGE_KEYS.todos, DEFAULT_TODOS).map(normalizeTodo);
       let logs = loadData(STORAGE_KEYS.logs, DEFAULT_LOGS);
-      let currentFilter = 'all';
+      let draggingId = null;
       let toastTimer = null;
+
+      const DONUT_CIRC = 2 * Math.PI * 76;
 
       // DOM elements
       const dateMetaEl = document.getElementById('dateMeta');
+      const sprintBadgeEl = document.getElementById('sprintBadge');
+      const heroSprintTextEl = document.getElementById('heroSprintText');
+      const heroGreetingEl = document.getElementById('heroGreeting');
+      const heroSummaryEl = document.getElementById('heroSummary');
       const weekRangeTextEl = document.getElementById('weekRangeText');
+      const donutRangeLabelEl = document.getElementById('donutRangeLabel');
       const progressTextEl = document.getElementById('progressText');
       const progressFillEl = document.getElementById('progressFill');
-      const todoCountEl = document.getElementById('todoCount');
+
+      const viewTabs = document.querySelectorAll('.view-tab');
+      const viewOverview = document.getElementById('viewOverview');
+      const viewKanban = document.getElementById('viewKanban');
+      const focusNowBtn = document.getElementById('focusNowBtn');
+      const goLogsBtn = document.getElementById('goLogsBtn');
+      const overviewLogCountEl = document.getElementById('overviewLogCount');
+
+      const donutDoingArc = document.getElementById('donutDoingArc');
+      const donutDoneArc = document.getElementById('donutDoneArc');
+      const donutPctEl = document.getElementById('donutPct');
+      const donutSubTextEl = document.getElementById('donutSubText');
+      const legTodoEl = document.getElementById('legTodo');
+      const legDoingEl = document.getElementById('legDoing');
+      const legDoneEl = document.getElementById('legDone');
+      const kpiTodoEl = document.getElementById('kpiTodo');
+      const kpiDoingEl = document.getElementById('kpiDoing');
+      const kpiDoneEl = document.getElementById('kpiDone');
+
       const todoForm = document.getElementById('todoForm');
       const todoInput = document.getElementById('todoInput');
-      const todoListEl = document.getElementById('todoList');
+      const todoStatusSelect = document.getElementById('todoStatusSelect');
+      const todoPrioSelect = document.getElementById('todoPrioSelect');
       const clearCompletedBtn = document.getElementById('clearCompletedBtn');
-      const filterBtns = document.querySelectorAll('.segmented-btn');
+
+      const countTodoEl = document.getElementById('countTodo');
+      const countDoingEl = document.getElementById('countDoing');
+      const countDoneEl = document.getElementById('countDone');
+      const cardsTodoEl = document.getElementById('cardsTodo');
+      const cardsDoingEl = document.getElementById('cardsDoing');
+      const cardsDoneEl = document.getElementById('cardsDone');
+      const kanbanCols = document.querySelectorAll('.kanban-col');
 
       const logCountEl = document.getElementById('logCount');
       const logForm = document.getElementById('logForm');
@@ -821,7 +1519,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toastEl.classList.remove('show');
-        }, 2000);
+        }, 2100);
       }
 
       function pad2(n) {
@@ -845,19 +1543,28 @@
         const weekNum = getWeekNumber(now);
 
         dateMetaEl.textContent = `${year}年${month}月${day}日 · ${weekday} · 第 ${weekNum} 周`;
+        sprintBadgeEl.textContent = `SPRINT W${weekNum}`;
+        heroSprintTextEl.textContent = `第 ${weekNum} 周 · 彩色敏捷看板冲刺`;
         logDaySelect.value = weekday;
 
-        // Calculate Monday ~ Sunday range
+        const hour = now.getHours();
+        if (hour < 11) heroGreetingEl.textContent = '早安，开启今天的敏捷冲刺！';
+        else if (hour < 14) heroGreetingEl.textContent = '午安，把进行中的卡片推进到底！';
+        else if (hour < 18) heroGreetingEl.textContent = '下午好，专注清空当前看板！';
+        else heroGreetingEl.textContent = '晚上好，来收尾今天的成果吧！';
+
         const diffToMon = (now.getDay() + 6) % 7;
         const mon = new Date(now);
         mon.setDate(now.getDate() - diffToMon);
         const sun = new Date(mon);
         sun.setDate(mon.getDate() + 6);
-        weekRangeTextEl.textContent = `${mon.getMonth() + 1}/${mon.getDate()} - ${sun.getMonth() + 1}/${sun.getDate()}`;
+        const range = `${mon.getMonth() + 1}/${mon.getDate()} - ${sun.getMonth() + 1}/${sun.getDate()}`;
+        weekRangeTextEl.textContent = range;
+        donutRangeLabelEl.textContent = `${range} · 三列状态实时同步`;
       }
 
       function escapeHtml(str) {
-        return str
+        return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -865,54 +1572,131 @@
           .replace(/'/g, '&#39;');
       }
 
-      function renderTodos() {
-        const total = todos.length;
-        const done = todos.filter(t => t.completed).length;
-        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
-        todoCountEl.textContent = total;
-        progressTextEl.textContent = `${done} / ${total}`;
-        progressFillEl.style.width = `${pct}%`;
-
-        const visible = todos.filter(t => {
-          if (currentFilter === 'active') return !t.completed;
-          if (currentFilter === 'completed') return t.completed;
-          return true;
+      function switchView(viewName, focusEl) {
+        viewTabs.forEach(t => {
+          t.classList.toggle('active', t.getAttribute('data-view') === viewName);
         });
+        viewOverview.classList.toggle('active', viewName === 'overview');
+        viewKanban.classList.toggle('active', viewName === 'kanban');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (focusEl) {
+          setTimeout(() => focusEl.focus(), 180);
+        }
+      }
 
-        if (visible.length === 0) {
-          const emptyText =
-            currentFilter === 'completed'
-              ? '还没有已完成的待办事项'
-              : currentFilter === 'active'
-              ? '今日待办已全部清空'
-              : '暂无待办事项，在上方添加一条吧';
-          todoListEl.innerHTML = `<li class="empty-state">${emptyText}</li>`;
-          return;
+      function moveTask(id, nextStatus) {
+        todos = todos.map(t =>
+          t.id === id
+            ? { ...t, status: nextStatus, completed: nextStatus === 'done' }
+            : t
+        );
+        saveData(STORAGE_KEYS.todos, todos);
+        renderAll();
+      }
+
+      function deleteTask(id) {
+        todos = todos.filter(t => t.id !== id);
+        saveData(STORAGE_KEYS.todos, todos);
+        renderAll();
+      }
+
+      function renderCardHtml(task) {
+        const prio = PRIO_META[task.priority] || PRIO_META.normal;
+        let buttons = '';
+        if (task.status === 'todo') {
+          buttons = `
+            <button type="button" class="move-btn to-doing" data-move="${escapeHtml(task.id)}" data-to="doing">开始做 →</button>
+            <button type="button" class="move-btn to-done" data-move="${escapeHtml(task.id)}" data-to="done">直接完成</button>
+          `;
+        } else if (task.status === 'doing') {
+          buttons = `
+            <button type="button" class="move-btn" data-move="${escapeHtml(task.id)}" data-to="todo">← 待办</button>
+            <button type="button" class="move-btn to-done" data-move="${escapeHtml(task.id)}" data-to="done">完成 ✓</button>
+          `;
+        } else {
+          buttons = `
+            <button type="button" class="move-btn to-doing" data-move="${escapeHtml(task.id)}" data-to="doing">← 重新进行</button>
+            <button type="button" class="move-btn" data-move="${escapeHtml(task.id)}" data-to="todo">移回待办</button>
+          `;
         }
 
-        todoListEl.innerHTML = visible
-          .map(
-            item => `
-            <li class="todo-item ${item.completed ? 'completed' : ''}" data-id="${escapeHtml(item.id)}" role="checkbox" aria-checked="${item.completed}" tabindex="0">
-              <span class="todo-checkbox" aria-hidden="true">
-                <svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.6 10.5 11.5 3.8"></polyline></svg>
-              </span>
-              <div class="todo-content">
-                <div class="todo-text">${escapeHtml(item.text)}</div>
-              </div>
-              <button type="button" class="todo-delete" data-delete-id="${escapeHtml(item.id)}" title="删除" aria-label="删除待办">✕</button>
-            </li>
-          `
-          )
-          .join('');
+        return `
+          <article class="task-card" draggable="true" data-task-id="${escapeHtml(task.id)}">
+            <div class="task-card-top">
+              <span class="prio-pill ${prio.cls}">${prio.label}</span>
+              <button type="button" class="card-del-btn" data-del-task="${escapeHtml(task.id)}" title="删除卡片" aria-label="删除卡片">✕</button>
+            </div>
+            <div class="task-card-text">${escapeHtml(task.text)}</div>
+            <div class="task-card-footer">
+              <div class="move-btn-group">${buttons}</div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderKanbanAndOverview() {
+        const todoItems = todos.filter(t => t.status === 'todo');
+        const doingItems = todos.filter(t => t.status === 'doing');
+        const doneItems = todos.filter(t => t.status === 'done');
+
+        const total = todos.length;
+        const doneCount = doneItems.length;
+        const doingCount = doingItems.length;
+        const todoCount = todoItems.length;
+        const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+        const activePct = total === 0 ? 0 : Math.round(((doneCount + doingCount) / total) * 100);
+
+        // Top progress
+        progressTextEl.textContent = `${doneCount} / ${total}`;
+        progressFillEl.style.width = `${pct}%`;
+
+        // Donut rings (done on top, done+doing underneath in orange)
+        donutDoneArc.setAttribute('stroke-dasharray', DONUT_CIRC.toFixed(2));
+        donutDoingArc.setAttribute('stroke-dasharray', DONUT_CIRC.toFixed(2));
+        donutDoneArc.style.strokeDashoffset = (DONUT_CIRC * (1 - pct / 100)).toFixed(2);
+        donutDoingArc.style.strokeDashoffset = (DONUT_CIRC * (1 - activePct / 100)).toFixed(2);
+
+        donutPctEl.textContent = `${pct}%`;
+        donutSubTextEl.textContent = `已完成 ${doneCount} / ${total}`;
+        legTodoEl.textContent = todoCount;
+        legDoingEl.textContent = doingCount;
+        legDoneEl.textContent = doneCount;
+
+        kpiTodoEl.textContent = todoCount;
+        kpiDoingEl.textContent = doingCount;
+        kpiDoneEl.textContent = doneCount;
+        overviewLogCountEl.textContent = logs.length;
+
+        if (total === 0) {
+          heroSummaryEl.innerHTML = `看板还是空的，点击 <strong>「立即专注」</strong> 创建你的第一张任务卡片，开启今天的冲刺吧！`;
+        } else {
+          heroSummaryEl.innerHTML = `当前看板共有 <strong>${todoCount} 项待办</strong>、<strong>${doingCount} 项进行中</strong>、<strong>${doneCount} 项已完成</strong>，本周累计记录 <strong>${logs.length} 条</strong> 工作进展。`;
+        }
+
+        // Column counts & cards
+        countTodoEl.textContent = todoCount;
+        countDoingEl.textContent = doingCount;
+        countDoneEl.textContent = doneCount;
+
+        cardsTodoEl.innerHTML = todoItems.length
+          ? todoItems.map(renderCardHtml).join('')
+          : `<div class="col-empty">暂无待办卡片，在上方新建或拖入此处</div>`;
+
+        cardsDoingEl.innerHTML = doingItems.length
+          ? doingItems.map(renderCardHtml).join('')
+          : `<div class="col-empty">把正在做的卡片拖到这里，保持专注</div>`;
+
+        cardsDoneEl.innerHTML = doneItems.length
+          ? doneItems.map(renderCardHtml).join('')
+          : `<div class="col-empty">完成的卡片会汇总在这里</div>`;
       }
 
       function renderLogs() {
         logCountEl.textContent = logs.length;
+        overviewLogCountEl.textContent = logs.length;
 
         if (logs.length === 0) {
-          logListEl.innerHTML = `<div class="empty-state">本周还没有工作记录，随时记下你的进展吧</div>`;
+          logListEl.innerHTML = `<div class="col-empty">本周还没有工作记录，随时记下你的进展吧</div>`;
           return;
         }
 
@@ -927,9 +1711,7 @@
                     <span class="tag-badge ${tagCls}">${escapeHtml(log.tag)}</span>
                     <span class="log-time">${escapeHtml(log.time)}</span>
                   </div>
-                  <div class="log-actions">
-                    <button type="button" class="log-delete" data-delete-log="${escapeHtml(log.id)}">删除</button>
-                  </div>
+                  <button type="button" class="log-delete" data-delete-log="${escapeHtml(log.id)}">删除</button>
                 </div>
                 <div class="log-body">${escapeHtml(log.content)}</div>
               </div>
@@ -938,71 +1720,115 @@
           .join('');
       }
 
-      // Todo events
+      function renderAll() {
+        renderKanbanAndOverview();
+        renderLogs();
+      }
+
+      // View switching
+      viewTabs.forEach(tab => {
+        tab.addEventListener('click', () => switchView(tab.getAttribute('data-view')));
+      });
+
+      focusNowBtn.addEventListener('click', () => {
+        switchView('kanban', todoInput);
+        const doingCount = todos.filter(t => t.status === 'doing').length;
+        showToast(doingCount > 0 ? `已进入专注模式，当前有 ${doingCount} 项进行中` : '已进入敏捷看板，挑一张卡片开始推进吧');
+      });
+
+      goLogsBtn.addEventListener('click', () => {
+        switchView('kanban', logInput);
+      });
+
+      document.querySelectorAll('.kpi-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const targetCol = card.getAttribute('data-jump-col');
+          if (targetCol) todoStatusSelect.value = targetCol;
+          switchView('kanban', todoInput);
+        });
+      });
+
+      // Add task
       todoForm.addEventListener('submit', e => {
         e.preventDefault();
         const text = todoInput.value.trim();
         if (!text) return;
+        const status = todoStatusSelect.value;
+        const priority = todoPrioSelect.value;
         todos.unshift({
           id: 't_' + Date.now(),
           text,
-          completed: false
+          status,
+          completed: status === 'done',
+          priority
         });
         saveData(STORAGE_KEYS.todos, todos);
         todoInput.value = '';
-        renderTodos();
+        renderAll();
+        showToast('已添加新任务卡片');
       });
 
-      function toggleTodo(id) {
-        todos = todos.map(t => (t.id === id ? { ...t, completed: !t.completed } : t));
-        saveData(STORAGE_KEYS.todos, todos);
-        renderTodos();
-      }
-
-      todoListEl.addEventListener('click', e => {
-        const delBtn = e.target.closest('[data-delete-id]');
+      // Card click delegation (move / delete)
+      document.querySelector('.kanban-board').addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-del-task]');
         if (delBtn) {
-          const id = delBtn.getAttribute('data-delete-id');
-          todos = todos.filter(t => t.id !== id);
-          saveData(STORAGE_KEYS.todos, todos);
-          renderTodos();
+          deleteTask(delBtn.getAttribute('data-del-task'));
           return;
         }
-        const item = e.target.closest('.todo-item');
-        if (item) {
-          toggleTodo(item.getAttribute('data-id'));
+        const moveBtn = e.target.closest('[data-move]');
+        if (moveBtn) {
+          moveTask(moveBtn.getAttribute('data-move'), moveBtn.getAttribute('data-to'));
         }
       });
 
-      todoListEl.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          const item = e.target.closest('.todo-item');
-          if (item) {
-            e.preventDefault();
-            toggleTodo(item.getAttribute('data-id'));
+      // HTML5 Drag & Drop across 3 columns
+      document.querySelector('.kanban-board').addEventListener('dragstart', e => {
+        const card = e.target.closest('.task-card');
+        if (!card) return;
+        draggingId = card.getAttribute('data-task-id');
+        card.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', draggingId);
+        }
+      });
+
+      document.querySelector('.kanban-board').addEventListener('dragend', e => {
+        const card = e.target.closest('.task-card');
+        if (card) card.classList.remove('dragging');
+        kanbanCols.forEach(c => c.classList.remove('drag-over'));
+        draggingId = null;
+      });
+
+      kanbanCols.forEach(col => {
+        col.addEventListener('dragover', e => {
+          e.preventDefault();
+          col.classList.add('drag-over');
+        });
+        col.addEventListener('dragleave', () => {
+          col.classList.remove('drag-over');
+        });
+        col.addEventListener('drop', e => {
+          e.preventDefault();
+          col.classList.remove('drag-over');
+          const id = draggingId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+          const nextStatus = col.getAttribute('data-status');
+          if (id && nextStatus) {
+            moveTask(id, nextStatus);
           }
-        }
-      });
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          currentFilter = btn.getAttribute('data-filter');
-          renderTodos();
         });
       });
 
       clearCompletedBtn.addEventListener('click', () => {
         const before = todos.length;
-        todos = todos.filter(t => !t.completed);
+        todos = todos.filter(t => t.status !== 'done');
         if (todos.length === before) {
-          showToast('没有已完成的待办需要清理');
+          showToast('没有已完成的卡片需要清理');
           return;
         }
         saveData(STORAGE_KEYS.todos, todos);
-        renderTodos();
-        showToast('已清理完成项');
+        renderAll();
+        showToast('已清理已完成列');
       });
 
       // Weekly log events
@@ -1020,7 +1846,7 @@
         });
         saveData(STORAGE_KEYS.logs, logs);
         logInput.value = '';
-        renderLogs();
+        renderAll();
         showToast('已保存到本周工作记录');
       }
 
@@ -1042,7 +1868,7 @@
         const id = delBtn.getAttribute('data-delete-log');
         logs = logs.filter(l => l.id !== id);
         saveData(STORAGE_KEYS.logs, logs);
-        renderLogs();
+        renderAll();
       });
 
       copySummaryBtn.addEventListener('click', async () => {
@@ -1070,8 +1896,7 @@
       });
 
       initDateHeader();
-      renderTodos();
-      renderLogs();
+      renderAll();
     })();
   </script>
 </body>
