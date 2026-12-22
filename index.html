@@ -3,52 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>个人效率工作台 · 手账纸感版</title>
+  <title>个人效率工作台</title>
   <style>
     :root {
-      /* Warm Cream Hand-Drawn Paper Palette */
-      --bg-paper: #f6efe2;
-      --bg-paper-deep: #ede3d0;
-      --bg-card: #fffcf5;
-      --bg-inset: #f3ead9;
-      --bg-hover: #f7f0e2;
-
-      --ink-primary: #2f261e;
-      --ink-secondary: #6a5b4b;
-      --ink-muted: #978672;
-
-      --line-ink: #3c3127;
-      --line-soft: rgba(60, 49, 39, 0.16);
-      --line-dashed: rgba(60, 49, 39, 0.24);
-
-      /* Colored Pencil & Stamp Accents */
-      --terracotta: #c85a32;
-      --terracotta-hover: #b34a25;
-      --terracotta-soft: rgba(200, 90, 50, 0.11);
-      --sage: #587c5a;
-      --sage-soft: rgba(88, 124, 90, 0.14);
-      --ochre: #cc9030;
-      --ochre-soft: rgba(204, 144, 48, 0.15);
-      --slate: #4c6d89;
-      --slate-soft: rgba(76, 109, 137, 0.13);
-      --plum: #7d5475;
-      --plum-soft: rgba(125, 84, 117, 0.13);
-      --danger: #b84233;
-      --danger-soft: rgba(184, 66, 51, 0.11);
-
-      /* Paper Craft Shadows & Radii */
-      --shadow-paper: 4px 5px 0 rgba(60, 49, 39, 0.11);
-      --shadow-paper-sm: 2px 3px 0 rgba(60, 49, 39, 0.1);
-      --shadow-btn: 3px 4px 0 #3c3127;
-      --shadow-btn-hover: 4px 5px 0 #3c3127;
-      --shadow-focus: 0 0 0 3px rgba(200, 90, 50, 0.18);
-
-      --radius-sketch-lg: 22px 18px 24px 19px / 19px 24px 18px 22px;
-      --radius-sketch-md: 14px 12px 15px 13px / 13px 15px 12px 14px;
-      --radius-sketch-sm: 10px 8px 11px 9px / 9px 11px 8px 10px;
-
-      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Kaiti SC", "KaiTi", Georgia, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --bg-page: #ffffff;
+      --bg-subtle: #f5f5f7;
+      --bg-card: #ffffff;
+      --bg-hover: #f9f9fb;
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #86868b;
+      --border-light: rgba(0, 0, 0, 0.07);
+      --border-medium: rgba(0, 0, 0, 0.12);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --success: #34c759;
+      --warning: #ff9500;
+      --danger: #ff3b30;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.035);
+      --shadow-focus: 0 0 0 3px rgba(0, 113, 227, 0.18);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --transition: 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
@@ -59,161 +38,57 @@
     }
 
     html, body {
-      min-height: 100vh;
-      background-color: var(--bg-paper);
-      color: var(--ink-primary);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      line-height: 1.55;
-      /* Subtle warm dot-grid notebook + paper vignette */
-      background-image:
-        radial-gradient(rgba(116, 94, 68, 0.18) 1px, transparent 1px),
-        radial-gradient(circle at 12% 8%, rgba(255, 250, 238, 0.85), transparent 46%),
-        radial-gradient(circle at 88% 92%, rgba(224, 206, 176, 0.45), transparent 48%);
-      background-size: 22px 22px, 100% 100%, 100% 100%;
-      background-attachment: fixed;
-    }
-
-    /* Subtle paper fiber grain overlay (pure SVG data URI, offline) */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.28;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      line-height: 1.5;
+      min-height: 100vh;
     }
 
     .app-shell {
-      position: relative;
-      z-index: 1;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 34px 26px 76px;
+      padding: 44px 28px 72px;
     }
 
-    /* Top Notebook Header & View Navigation */
-    .top-bar {
+    /* Header */
+    .header {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
-      padding-bottom: 22px;
-      margin-bottom: 30px;
-      border-bottom: 1.5px dashed var(--line-dashed);
+      gap: 24px;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-light);
       flex-wrap: wrap;
-    }
-
-    .brand-block {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
     }
 
     .header-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       font-size: 13px;
       font-weight: 500;
-      color: var(--ink-secondary);
-      letter-spacing: 0.03em;
-    }
-
-    .meta-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--terracotta);
-      display: inline-block;
-    }
-
-    .header-title-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
     }
 
     .header-title {
-      font-family: var(--font-serif);
       font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--ink-primary);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
       line-height: 1.15;
     }
 
-    .paper-stamp {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--terracotta);
-      border: 1.5px solid var(--terracotta);
-      padding: 2px 8px;
-      border-radius: 6px;
-      transform: rotate(-2.5deg);
-      letter-spacing: 0.08em;
-      background: rgba(255, 252, 245, 0.7);
-      user-select: none;
-    }
-
-    .top-right-controls {
+    .header-stats {
       display: flex;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    /* View Switcher (Notebook Tabs) */
-    .view-nav {
-      display: inline-flex;
-      background: var(--bg-inset);
-      border: 1.5px solid var(--line-ink);
-      border-radius: var(--radius-sketch-sm);
-      padding: 4px;
-      gap: 4px;
-      box-shadow: var(--shadow-paper-sm);
-    }
-
-    .nav-tab {
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all var(--transition);
-    }
-
-    .nav-tab:hover {
-      color: var(--ink-primary);
-      background: rgba(255, 252, 245, 0.6);
-    }
-
-    .nav-tab.active {
-      background: var(--bg-card);
-      color: var(--ink-primary);
-      border-color: var(--line-ink);
-      box-shadow: 2px 2px 0 rgba(60, 49, 39, 0.12);
-    }
-
-    .header-mini-progress {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--line-ink);
-      padding: 9px 15px;
-      border-radius: var(--radius-sketch-sm);
-      box-shadow: var(--shadow-paper-sm);
-      min-width: 205px;
+      gap: 16px;
+      background: var(--bg-subtle);
+      padding: 12px 18px;
+      border-radius: 14px;
+      min-width: 240px;
     }
 
     .progress-info {
@@ -225,20 +100,19 @@
       justify-content: space-between;
       align-items: baseline;
       font-size: 12px;
-      color: var(--ink-secondary);
-      margin-bottom: 5px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
     }
 
     .progress-value {
-      font-weight: 700;
-      color: var(--ink-primary);
+      font-weight: 600;
+      color: var(--text-primary);
       font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
-      height: 7px;
-      background: var(--bg-inset);
-      border: 1px solid rgba(60, 49, 39, 0.2);
+      height: 5px;
+      background: rgba(0, 0, 0, 0.08);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -246,499 +120,12 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--terracotta),
-        var(--terracotta) 6px,
-        #d46a43 6px,
-        #d46a43 12px
-      );
+      background: var(--accent);
       border-radius: 999px;
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Views */
-    .view-section {
-      display: none;
-      animation: pageTurn 0.28s ease;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes pageTurn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Paper Card Base */
-    .paper-card {
-      position: relative;
-      background: var(--bg-card);
-      border: 1.8px solid var(--line-ink);
-      border-radius: var(--radius-sketch-lg);
-      box-shadow: var(--shadow-paper);
-      padding: 26px;
-    }
-
-    /* Washi tape ornament */
-    .washi-tape {
-      position: absolute;
-      top: -11px;
-      left: 34px;
-      width: 84px;
-      height: 22px;
-      background: rgba(212, 169, 98, 0.38);
-      border-left: 1px dashed rgba(116, 94, 68, 0.35);
-      border-right: 1px dashed rgba(116, 94, 68, 0.35);
-      transform: rotate(-2.5deg);
-      pointer-events: none;
-    }
-
-    .washi-tape.sage {
-      background: rgba(115, 152, 117, 0.32);
-      left: auto;
-      right: 38px;
-      transform: rotate(2.2deg);
-    }
-
-    /* ================= OVERVIEW HOME VIEW ================= */
-    .overview-hero {
-      display: grid;
-      grid-template-columns: 1.18fr 0.92fr;
-      gap: 32px;
-      align-items: center;
-      padding: 36px 38px;
-      margin-bottom: 26px;
-      background:
-        linear-gradient(180deg, rgba(255, 252, 245, 0.96), rgba(252, 246, 234, 0.98));
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--sage);
-      background: var(--sage-soft);
-      border: 1px dashed rgba(88, 124, 90, 0.45);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .hero-heading {
-      font-family: var(--font-serif);
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--ink-primary);
-      margin-bottom: 12px;
-    }
-
-    .hero-squiggle {
-      display: block;
-      width: 170px;
-      height: 12px;
-      margin-bottom: 16px;
-    }
-
-    .hero-summary {
-      font-size: 15.5px;
-      color: var(--ink-secondary);
-      line-height: 1.75;
-      margin-bottom: 26px;
-      max-width: 480px;
-    }
-
-    .hero-summary strong {
-      color: var(--ink-primary);
-      background: linear-gradient(transparent 60%, rgba(204, 144, 48, 0.28) 60%);
-      padding: 0 3px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* Big 「开始今天」 Hand-Drawn CTA Button */
-    .btn-start-today {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      min-width: 224px;
-      padding: 16px 32px;
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #fffcf5;
-      background: var(--terracotta);
-      border: 2px solid var(--line-ink);
-      border-radius: 16px 13px 17px 14px / 14px 17px 13px 16px;
-      box-shadow: 4px 5px 0 var(--line-ink);
-      cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background var(--transition);
-    }
-
-    .btn-start-today:hover {
-      background: var(--terracotta-hover);
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 6px 0 var(--line-ink);
-    }
-
-    .btn-start-today:active {
-      transform: translate(3px, 4px);
-      box-shadow: 1px 1px 0 var(--line-ink);
-    }
-
-    .btn-start-today svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      stroke-width: 2.4;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: transform 0.2s ease;
-    }
-
-    .btn-start-today:hover svg {
-      transform: translateX(4px);
-    }
-
-    .btn-paper-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 12px 18px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-primary);
-      background: var(--bg-inset);
-      border: 1.5px solid var(--line-ink);
-      border-radius: var(--radius-sketch-sm);
-      box-shadow: 2px 3px 0 rgba(60, 49, 39, 0.16);
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-
-    .btn-paper-outline:hover {
-      background: var(--bg-card);
-      transform: translate(-1px, -1px);
-    }
-
-    /* Weekly Completion Donut Card */
-    .donut-showcase {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-inset);
-      border: 1.5px dashed var(--line-dashed);
-      border-radius: var(--radius-sketch-md);
-      padding: 24px 20px 22px;
-      text-align: center;
-    }
-
-    .donut-title {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 4px;
-    }
-
-    .donut-subtitle {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
-
-    .donut-wrap {
-      position: relative;
-      width: 206px;
-      height: 206px;
-      margin-bottom: 14px;
-    }
-
-    .donut-svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-      overflow: visible;
-    }
-
-    .donut-outer-guide {
-      fill: none;
-      stroke: rgba(60, 49, 39, 0.2);
-      stroke-width: 1.4;
-      stroke-dasharray: 4 5;
-    }
-
-    .donut-track {
-      fill: none;
-      stroke: #e7dcc8;
-      stroke-width: 18;
-    }
-
-    .donut-arc {
-      fill: none;
-      stroke: var(--terracotta);
-      stroke-width: 18;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
-    }
-
-    .donut-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .donut-percent {
-      font-family: var(--font-serif);
-      font-size: 42px;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--ink-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .donut-center-label {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      margin-top: 6px;
-      font-weight: 500;
-    }
-
-    .donut-legend {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      flex-wrap: wrap;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .legend-swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1.2px solid var(--line-ink);
-    }
-
-    /* Overview Bottom 3-Column Strip */
-    .overview-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.15fr;
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .stat-card {
-      padding: 22px 22px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .stat-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .stat-card-label {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .stat-badge {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      background: var(--bg-inset);
-      border: 1px solid var(--line-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    .stat-big-num {
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-big-num span {
-      font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      margin-left: 5px;
-    }
-
-    /* 7-day notebook stamp strip */
-    .week-stamps {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-
-    .day-stamp {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 2px;
-      border-radius: 10px;
-      background: var(--bg-inset);
-      border: 1px dashed rgba(60, 49, 39, 0.18);
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    .day-stamp.has-log {
-      background: var(--sage-soft);
-      border: 1.2px solid var(--sage);
-      color: var(--ink-primary);
-      font-weight: 600;
-    }
-
-    .day-stamp.is-today {
-      border: 1.5px solid var(--terracotta);
-      box-shadow: 1px 2px 0 rgba(200, 90, 50, 0.2);
-    }
-
-    .day-stamp-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      border: 1.4px solid var(--ink-muted);
-      background: transparent;
-    }
-
-    .day-stamp.has-log .day-stamp-dot {
-      background: var(--sage);
-      border-color: var(--sage);
-    }
-
-    .day-stamp.is-today:not(.has-log) .day-stamp-dot {
-      border-color: var(--terracotta);
-      background: rgba(200, 90, 50, 0.25);
-    }
-
-    .tag-breakdown {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .mini-tag-chip {
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 500;
-      border: 1px solid rgba(60, 49, 39, 0.12);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Overview Quick Todo Preview */
-    .preview-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .preview-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--bg-inset);
-      border: 1px solid rgba(60, 49, 39, 0.1);
-      font-size: 13.5px;
-      color: var(--ink-primary);
-      cursor: pointer;
-      transition: background var(--transition), transform 0.12s ease;
-    }
-
-    .preview-item:hover {
-      background: var(--bg-paper-deep);
-      transform: translateX(2px);
-    }
-
-    .preview-check {
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      border: 1.5px solid var(--line-ink);
-      background: var(--bg-card);
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .preview-item.completed .preview-check {
-      background: var(--sage);
-      border-color: var(--sage);
-    }
-
-    .preview-item.completed .preview-text {
-      text-decoration: line-through;
-      color: var(--ink-muted);
-    }
-
-    .preview-text {
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .preview-empty {
-      font-size: 13px;
-      color: var(--ink-muted);
-      padding: 12px 0;
-      text-align: center;
-    }
-
-    /* ================= WORKBENCH VIEW ================= */
+    /* Main Grid */
     .workspace-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
@@ -746,14 +133,33 @@
       align-items: start;
     }
 
+    @media (max-width: 880px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-shell {
+        padding: 28px 18px 56px;
+      }
+      .header-title {
+        font-size: 26px;
+      }
+    }
+
+    /* Card */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 26px 26px 24px;
+    }
+
     .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px dashed var(--line-dashed);
+      margin-bottom: 20px;
     }
 
     .panel-title-group {
@@ -763,78 +169,72 @@
     }
 
     .panel-title {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--ink-primary);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
     }
 
     .count-pill {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      background: var(--bg-inset);
-      border: 1.2px solid var(--line-ink);
-      padding: 1px 9px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 2px 9px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
     .panel-subtitle {
       font-size: 12px;
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
     }
 
     /* Buttons */
     .btn-ghost {
-      border: 1.2px dashed var(--terracotta);
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
+      border: none;
+      background: transparent;
+      color: var(--accent);
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
-      padding: 5px 11px;
-      border-radius: 8px;
-      transition: background var(--transition), transform 0.12s ease;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition), color var(--transition);
     }
 
     .btn-ghost:hover {
-      background: rgba(200, 90, 50, 0.18);
-      transform: translateY(-1px);
+      background: var(--accent-soft);
     }
 
     .btn-primary {
-      border: 1.6px solid var(--line-ink);
-      background: var(--terracotta);
-      color: #fffcf5;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
       font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 0 18px;
-      height: 40px;
-      border-radius: var(--radius-sketch-sm);
-      box-shadow: 2px 3px 0 var(--line-ink);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 0 16px;
+      height: 38px;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background var(--transition), transform 0.12s ease, box-shadow 0.12s ease;
+      transition: background var(--transition), transform 0.12s ease;
     }
 
     .btn-primary:hover {
-      background: var(--terracotta-hover);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 4px 0 var(--line-ink);
+      background: var(--accent-hover);
     }
 
     .btn-primary:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--line-ink);
+      transform: scale(0.98);
     }
 
-    /* Inputs */
+    /* Todo Composer */
     .composer-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 16px;
     }
 
@@ -843,17 +243,17 @@
     .textarea-input {
       font-family: inherit;
       font-size: 14px;
-      color: var(--ink-primary);
-      background: var(--bg-inset);
-      border: 1.5px solid rgba(60, 49, 39, 0.24);
-      border-radius: var(--radius-sketch-sm);
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 10px;
       outline: none;
       transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
     .text-input {
       flex: 1;
-      height: 40px;
+      height: 38px;
       padding: 0 14px;
     }
 
@@ -868,49 +268,47 @@
       width: 100%;
       padding: 11px 14px;
       resize: vertical;
-      min-height: 80px;
-      line-height: 1.6;
+      min-height: 76px;
+      line-height: 1.55;
     }
 
     .text-input::placeholder,
     .textarea-input::placeholder {
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
     }
 
     .text-input:focus,
     .select-input:focus,
     .textarea-input:focus {
-      background: var(--bg-card);
-      border-color: var(--terracotta);
+      background: #ffffff;
+      border-color: var(--accent);
       box-shadow: var(--shadow-focus);
     }
 
-    /* Filter Toolbar */
+    /* Segmented Control (Apple style) */
     .toolbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
-      flex-wrap: wrap;
     }
 
     .segmented {
       display: inline-flex;
-      background: var(--bg-inset);
-      border: 1.2px solid rgba(60, 49, 39, 0.22);
+      background: var(--bg-subtle);
       padding: 3px;
-      border-radius: 10px;
+      border-radius: 9px;
       gap: 2px;
     }
 
     .segmented-btn {
-      border: 1.2px solid transparent;
+      border: none;
       background: transparent;
-      color: var(--ink-secondary);
+      color: var(--text-secondary);
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 500;
       padding: 5px 12px;
       border-radius: 7px;
       cursor: pointer;
@@ -918,35 +316,34 @@
     }
 
     .segmented-btn.active {
-      background: var(--bg-card);
-      color: var(--ink-primary);
-      border-color: var(--line-ink);
-      box-shadow: 1px 2px 0 rgba(60, 49, 39, 0.1);
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
     .btn-subtle-danger {
       border: none;
       background: transparent;
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
-      padding: 5px 9px;
-      border-radius: 7px;
+      padding: 4px 8px;
+      border-radius: 6px;
       transition: color var(--transition), background var(--transition);
     }
 
     .btn-subtle-danger:hover {
       color: var(--danger);
-      background: var(--danger-soft);
+      background: rgba(255, 59, 48, 0.08);
     }
 
-    /* Todo List (Lined Notebook Feel) */
+    /* Todo List */
     .todo-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .todo-item {
@@ -954,51 +351,48 @@
       align-items: center;
       gap: 12px;
       padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      border-bottom: 1px dashed rgba(60, 49, 39, 0.14);
+      border-radius: var(--radius-md);
       cursor: pointer;
       user-select: none;
-      transition: background var(--transition), border-color var(--transition);
+      transition: background var(--transition);
     }
 
     .todo-item:hover {
       background: var(--bg-hover);
-      border-color: rgba(60, 49, 39, 0.18);
     }
 
     .todo-checkbox {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
-      border: 1.8px solid var(--line-ink);
+      border: 1.5px solid #c7c7cc;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: var(--bg-card);
+      background: #ffffff;
       transition: all var(--transition);
     }
 
     .todo-item:hover .todo-checkbox {
-      border-color: var(--terracotta);
+      border-color: var(--accent);
     }
 
     .todo-item.completed .todo-checkbox {
-      background: var(--sage);
-      border-color: var(--sage);
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     .todo-checkbox svg {
       width: 12px;
       height: 12px;
-      stroke: #fffcf5;
-      stroke-width: 2.6;
+      stroke: #ffffff;
+      stroke-width: 2.5;
       fill: none;
       stroke-linecap: round;
       stroke-linejoin: round;
       opacity: 0;
-      transform: scale(0.5);
+      transform: scale(0.6);
       transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -1014,22 +408,20 @@
 
     .todo-text {
       font-size: 14.5px;
-      color: var(--ink-primary);
+      color: var(--text-primary);
       word-break: break-word;
       transition: color var(--transition);
     }
 
     .todo-item.completed .todo-text {
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
       text-decoration: line-through;
-      text-decoration-color: var(--terracotta);
-      text-decoration-thickness: 1.5px;
     }
 
     .todo-delete {
       border: none;
       background: transparent;
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
       width: 28px;
       height: 28px;
       border-radius: 7px;
@@ -1047,16 +439,15 @@
     }
 
     .todo-delete:hover {
-      background: var(--danger-soft);
+      background: rgba(255, 59, 48, 0.08);
       color: var(--danger);
     }
 
     /* Weekly Work Log */
     .log-composer {
-      background: var(--bg-inset);
-      border: 1.5px dashed rgba(60, 49, 39, 0.26);
-      border-radius: var(--radius-sketch-md);
-      padding: 15px;
+      background: var(--bg-subtle);
+      border-radius: 14px;
+      padding: 14px;
       margin-bottom: 20px;
     }
 
@@ -1068,9 +459,14 @@
       flex-wrap: wrap;
     }
 
-    .log-composer .select-input,
+    .log-composer .select-input {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+    }
+
     .log-composer .textarea-input {
-      background: var(--bg-card);
+      background: #ffffff;
+      border: 1px solid var(--border-light);
     }
 
     .log-composer-footer {
@@ -1078,32 +474,30 @@
       align-items: center;
       justify-content: space-between;
       margin-top: 10px;
-      gap: 10px;
     }
 
     .shortcut-hint {
       font-size: 11.5px;
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
     }
 
     .log-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .log-card {
-      border: 1.5px solid rgba(60, 49, 39, 0.22);
-      border-radius: var(--radius-sketch-md);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
       padding: 14px 16px;
-      background: var(--bg-card);
-      box-shadow: 2px 3px 0 rgba(60, 49, 39, 0.07);
-      transition: border-color var(--transition), transform var(--transition);
+      background: #ffffff;
+      transition: border-color var(--transition), background var(--transition);
     }
 
     .log-card:hover {
-      border-color: var(--line-ink);
-      transform: translateY(-1px);
+      border-color: var(--border-medium);
+      background: var(--bg-hover);
     }
 
     .log-card-top {
@@ -1111,7 +505,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .log-badges {
@@ -1123,51 +517,56 @@
 
     .day-badge {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      background: var(--bg-inset);
-      border: 1px solid rgba(60, 49, 39, 0.2);
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
       padding: 2px 8px;
       border-radius: 6px;
     }
 
     .tag-badge {
       font-size: 11.5px;
-      font-weight: 600;
-      padding: 2px 9px;
+      font-weight: 500;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
     .tag-progress {
-      color: var(--slate);
-      background: var(--slate-soft);
+      color: #0071e3;
+      background: rgba(0, 113, 227, 0.09);
     }
 
     .tag-output {
-      color: var(--sage);
-      background: var(--sage-soft);
+      color: #1f8b3c;
+      background: rgba(52, 199, 89, 0.12);
     }
 
     .tag-meeting {
-      color: #9c6812;
-      background: var(--ochre-soft);
+      color: #b25c00;
+      background: rgba(255, 149, 0, 0.12);
     }
 
     .tag-review {
-      color: var(--plum);
-      background: var(--plum-soft);
+      color: #6e3ec7;
+      background: rgba(142, 84, 233, 0.11);
     }
 
     .log-time {
       font-size: 11.5px;
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
       font-variant-numeric: tabular-nums;
+    }
+
+    .log-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .log-delete {
       border: none;
       background: transparent;
-      color: var(--ink-muted);
+      color: var(--text-tertiary);
       font-size: 12px;
       cursor: pointer;
       padding: 3px 7px;
@@ -1183,21 +582,22 @@
 
     .log-delete:hover {
       color: var(--danger);
-      background: var(--danger-soft);
+      background: rgba(255, 59, 48, 0.08);
     }
 
     .log-body {
       font-size: 14px;
-      color: var(--ink-primary);
+      color: var(--text-primary);
       white-space: pre-wrap;
       word-break: break-word;
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
+    /* Empty State */
     .empty-state {
       text-align: center;
-      padding: 34px 16px;
-      color: var(--ink-muted);
+      padding: 36px 16px;
+      color: var(--text-tertiary);
       font-size: 13.5px;
     }
 
@@ -1207,14 +607,13 @@
       left: 50%;
       bottom: 28px;
       transform: translateX(-50%) translateY(16px);
-      background: var(--ink-primary);
-      color: #fffcf5;
-      border: 1.5px solid #fffcf5;
+      background: rgba(29, 29, 31, 0.92);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 500;
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 999px;
-      box-shadow: 3px 4px 0 rgba(60, 49, 39, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
@@ -1225,271 +624,104 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
-    /* Responsive */
-    @media (max-width: 920px) {
-      .overview-hero {
-        grid-template-columns: 1fr;
-        padding: 28px 22px;
-        gap: 24px;
-      }
-      .overview-grid {
-        grid-template-columns: 1fr;
-      }
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .app-shell {
-        padding: 22px 15px 56px;
-      }
-      .header-title {
-        font-size: 26px;
-      }
-      .hero-heading {
-        font-size: 28px;
-      }
-      .btn-start-today {
-        width: 100%;
-      }
-      .top-right-controls {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .header-mini-progress {
-        width: 100%;
-      }
-    }
   </style>
 </head>
 <body>
   <main class="app-shell">
-    <!-- Top Header + Notebook Tabs -->
-    <header class="top-bar">
-      <div class="brand-block">
-        <div class="header-meta">
-          <span class="meta-dot" aria-hidden="true"></span>
-          <span id="dateMeta">加载日期中...</span>
-        </div>
-        <div class="header-title-row">
-          <h1 class="header-title">个人效率工作台</h1>
-          <span class="paper-stamp">手账本</span>
-        </div>
+    <header class="header">
+      <div>
+        <div class="header-meta" id="dateMeta">加载日期中...</div>
+        <h1 class="header-title">个人效率工作台</h1>
       </div>
-
-      <div class="top-right-controls">
-        <nav class="view-nav" aria-label="页面切换">
-          <button type="button" class="nav-tab active" data-view="overview" id="tabOverview">
-            <span>概览首页</span>
-          </button>
-          <button type="button" class="nav-tab" data-view="workbench" id="tabWorkbench">
-            <span>今日工作台</span>
-          </button>
-        </nav>
-
-        <div class="header-mini-progress" aria-label="今日完成进度">
-          <div class="progress-info">
-            <div class="progress-label-row">
-              <span>今日完成度</span>
-              <span class="progress-value" id="progressText">0 / 0</span>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
+      <div class="header-stats" aria-label="今日完成进度">
+        <div class="progress-info">
+          <div class="progress-label-row">
+            <span>今日完成度</span>
+            <span class="progress-value" id="progressText">0 / 0</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- ================= VIEW 1: 数据概览首页 ================= -->
-    <section class="view-section active" id="viewOverview" aria-label="数据概览首页">
-      <div class="paper-card overview-hero">
-        <div class="washi-tape" aria-hidden="true"></div>
-        <div class="washi-tape sage" aria-hidden="true"></div>
-
-        <div>
-          <div class="hero-kicker" id="heroWeekBadge">第 -- 周 · 本周手账概览</div>
-          <h2 class="hero-heading" id="heroGreeting">早安，准备好今天了吗？</h2>
-          <svg class="hero-squiggle" viewBox="0 0 180 14" aria-hidden="true">
-            <path d="M2 8 Q 18 2, 34 8 T 66 8 T 98 8 T 130 8 T 162 8 T 178 7"
-              fill="none" stroke="#c85a32" stroke-width="2.4" stroke-linecap="round" opacity="0.72" />
-          </svg>
-          <p class="hero-summary" id="heroSummary">
-            正在整理你的本周节奏与今日待办清单...
-          </p>
-
-          <div class="hero-cta-row">
-            <button type="button" class="btn-start-today" id="startTodayBtn">
-              <span>开始今天</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="13 6 19 12 13 18"></polyline>
-              </svg>
-            </button>
-            <button type="button" class="btn-paper-outline" id="jumpLogsBtn">
-              去写本周记录 →
-            </button>
+    <section class="workspace-grid">
+      <!-- 左侧：今日待办清单 -->
+      <article class="panel" aria-labelledby="todoHeading">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title" id="todoHeading">今日待办清单</h2>
+            <span class="count-pill" id="todoCount">0</span>
           </div>
+          <span class="panel-subtitle">点击条目即可打勾</span>
         </div>
 
-        <!-- 本周任务完成率环形图 -->
-        <div class="donut-showcase" aria-label="本周任务完成率环形图">
-          <div class="donut-title">本周任务完成率</div>
-          <div class="donut-subtitle" id="donutRangeLabel">周一至周日 · 实时同步</div>
+        <form class="composer-row" id="todoForm">
+          <input
+            type="text"
+            id="todoInput"
+            class="text-input"
+            placeholder="添加一项今日待办..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-primary">添加</button>
+        </form>
 
-          <div class="donut-wrap">
-            <svg class="donut-svg" viewBox="0 0 200 200" role="img" aria-labelledby="donutTitleA11y">
-              <title id="donutTitleA11y">本周任务完成率环形图</title>
-              <!-- Hand-drawn dashed outer circle -->
-              <circle class="donut-outer-guide" cx="100" cy="100" r="92"></circle>
-              <!-- Background paper ring -->
-              <circle class="donut-track" cx="100" cy="100" r="76"></circle>
-              <!-- Active completion arc -->
-              <circle
-                class="donut-arc"
-                id="weeklyDonutArc"
-                cx="100"
-                cy="100"
-                r="76"
-                stroke-dasharray="477.52"
-                stroke-dashoffset="477.52"
-              ></circle>
-            </svg>
-            <div class="donut-center">
-              <div class="donut-percent" id="donutPercent">0%</div>
-              <div class="donut-center-label" id="donutSubCount">已完成 0 / 0 项</div>
-            </div>
+        <div class="toolbar-row">
+          <div class="segmented" role="tablist" aria-label="待办筛选">
+            <button type="button" class="segmented-btn active" data-filter="all">全部</button>
+            <button type="button" class="segmented-btn" data-filter="active">待完成</button>
+            <button type="button" class="segmented-btn" data-filter="completed">已完成</button>
           </div>
-
-          <div class="donut-legend">
-            <span class="legend-item">
-              <span class="legend-swatch" style="background: var(--terracotta);"></span>
-              <span id="legendDone">已完成 0</span>
-            </span>
-            <span class="legend-item">
-              <span class="legend-swatch" style="background: #e7dcc8;"></span>
-              <span id="legendRemaining">待完成 0</span>
-            </span>
-          </div>
+          <button type="button" class="btn-subtle-danger" id="clearCompletedBtn">清理已完成</button>
         </div>
-      </div>
 
-      <!-- Bottom Overview Cards -->
-      <div class="overview-grid">
-        <!-- Card 1: 本周活跃节奏 -->
-        <article class="paper-card stat-card">
-          <div class="stat-card-header">
-            <h3 class="stat-card-label">本周记录印章</h3>
-            <span class="stat-badge" id="activeDaysBadge">0 / 7 天</span>
+        <ul class="todo-list" id="todoList"></ul>
+      </article>
+
+      <!-- 右侧：本周工作记录 -->
+      <article class="panel" aria-labelledby="logHeading">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h2 class="panel-title" id="logHeading">本周工作记录</h2>
+            <span class="count-pill" id="logCount">0</span>
           </div>
-          <div class="stat-big-num" id="statLogsBig">0<span>条本周记录</span></div>
-          <div class="week-stamps" id="weekStamps" aria-label="本周每日记录情况"></div>
-        </article>
+          <button type="button" class="btn-ghost" id="copySummaryBtn">复制本周周报</button>
+        </div>
 
-        <!-- Card 2: 产出分类分布 -->
-        <article class="paper-card stat-card">
-          <div class="stat-card-header">
-            <h3 class="stat-card-label">记录分类速览</h3>
-            <span class="stat-badge">本周汇总</span>
+        <form class="log-composer" id="logForm">
+          <div class="log-composer-controls">
+            <select id="logDay" class="select-input" aria-label="选择星期">
+              <option value="周一">周一</option>
+              <option value="周二">周二</option>
+              <option value="周三">周三</option>
+              <option value="周四">周四</option>
+              <option value="周五">周五</option>
+              <option value="周六">周六</option>
+              <option value="周日">周日</option>
+            </select>
+            <select id="logTag" class="select-input" aria-label="选择分类">
+              <option value="进展">进展</option>
+              <option value="产出">产出</option>
+              <option value="会议">会议</option>
+              <option value="复盘">复盘</option>
+            </select>
+            <span class="panel-subtitle" id="weekRangeText"></span>
           </div>
-          <div class="stat-big-num" id="statRemainingBig">0<span>项待办未完</span></div>
-          <div class="tag-breakdown" id="tagBreakdown"></div>
-        </article>
-
-        <!-- Card 3: 今日待办快捷预览 -->
-        <article class="paper-card stat-card">
-          <div class="stat-card-header">
-            <h3 class="stat-card-label">今日待办清单预览</h3>
-            <button type="button" class="btn-ghost" id="previewAllBtn">全部待办</button>
+          <textarea
+            id="logInput"
+            class="textarea-input"
+            placeholder="记录今天的关键推进、阶段产出或复盘思考..."
+          ></textarea>
+          <div class="log-composer-footer">
+            <span class="shortcut-hint">Ctrl / Cmd + Enter 快速保存</span>
+            <button type="submit" class="btn-primary">记录一条</button>
           </div>
-          <ul class="preview-list" id="overviewTodoPreview"></ul>
-        </article>
-      </div>
-    </section>
+        </form>
 
-    <!-- ================= VIEW 2: 今日工作台 ================= -->
-    <section class="view-section" id="viewWorkbench" aria-label="今日工作台">
-      <div class="workspace-grid">
-        <!-- 左侧：今日待办清单 -->
-        <article class="paper-card" aria-labelledby="todoHeading">
-          <div class="washi-tape" aria-hidden="true"></div>
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title" id="todoHeading">今日待办清单</h2>
-              <span class="count-pill" id="todoCount">0</span>
-            </div>
-            <span class="panel-subtitle">点击条目即可划掉</span>
-          </div>
-
-          <form class="composer-row" id="todoForm">
-            <input
-              type="text"
-              id="todoInput"
-              class="text-input"
-              placeholder="写下一项今日待办..."
-              autocomplete="off"
-            />
-            <button type="submit" class="btn-primary">记一笔</button>
-          </form>
-
-          <div class="toolbar-row">
-            <div class="segmented" role="tablist" aria-label="待办筛选">
-              <button type="button" class="segmented-btn active" data-filter="all">全部</button>
-              <button type="button" class="segmented-btn" data-filter="active">待完成</button>
-              <button type="button" class="segmented-btn" data-filter="completed">已完成</button>
-            </div>
-            <button type="button" class="btn-subtle-danger" id="clearCompletedBtn">清理已完成</button>
-          </div>
-
-          <ul class="todo-list" id="todoList"></ul>
-        </article>
-
-        <!-- 右侧：本周工作记录 -->
-        <article class="paper-card" aria-labelledby="logHeading">
-          <div class="washi-tape sage" aria-hidden="true"></div>
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title" id="logHeading">本周工作记录</h2>
-              <span class="count-pill" id="logCount">0</span>
-            </div>
-            <button type="button" class="btn-ghost" id="copySummaryBtn">复制本周周报</button>
-          </div>
-
-          <form class="log-composer" id="logForm">
-            <div class="log-composer-controls">
-              <select id="logDay" class="select-input" aria-label="选择星期">
-                <option value="周一">周一</option>
-                <option value="周二">周二</option>
-                <option value="周三">周三</option>
-                <option value="周四">周四</option>
-                <option value="周五">周五</option>
-                <option value="周六">周六</option>
-                <option value="周日">周日</option>
-              </select>
-              <select id="logTag" class="select-input" aria-label="选择分类">
-                <option value="进展">进展</option>
-                <option value="产出">产出</option>
-                <option value="会议">会议</option>
-                <option value="复盘">复盘</option>
-              </select>
-              <span class="panel-subtitle" id="weekRangeText"></span>
-            </div>
-            <textarea
-              id="logInput"
-              class="textarea-input"
-              placeholder="记录今天的关键推进、阶段产出或复盘思考..."
-            ></textarea>
-            <div class="log-composer-footer">
-              <span class="shortcut-hint">Ctrl / Cmd + Enter 快速保存</span>
-              <button type="submit" class="btn-primary">记录一条</button>
-            </div>
-          </form>
-
-          <div class="log-list" id="logList"></div>
-        </article>
-      </div>
+        <div class="log-list" id="logList"></div>
+      </article>
     </section>
   </main>
 
@@ -1503,8 +735,6 @@
       };
 
       const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-      const WEEKDAYS_MON_FIRST = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
-      const TAG_LIST = ['进展', '产出', '会议', '复盘'];
       const TAG_CLASS = {
         '进展': 'tag-progress',
         '产出': 'tag-output',
@@ -1524,7 +754,7 @@
           id: 'l1',
           day: '周一',
           tag: '产出',
-          content: '搭建个人效率工作台，统一管理每日待办与本周工作进展。',
+          content: '搭建极简个人效率工作台，统一管理每日待办与本周工作进展。',
           time: '09:30'
         },
         {
@@ -1539,45 +769,13 @@
       let todos = loadData(STORAGE_KEYS.todos, DEFAULT_TODOS);
       let logs = loadData(STORAGE_KEYS.logs, DEFAULT_LOGS);
       let currentFilter = 'all';
-      let currentView = 'overview';
-      let todayWeekday = '周一';
       let toastTimer = null;
-
-      const DONUT_RADIUS = 76;
-      const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
 
       // DOM elements
       const dateMetaEl = document.getElementById('dateMeta');
       const weekRangeTextEl = document.getElementById('weekRangeText');
       const progressTextEl = document.getElementById('progressText');
       const progressFillEl = document.getElementById('progressFill');
-
-      // View switcher
-      const navTabs = document.querySelectorAll('.nav-tab');
-      const viewOverview = document.getElementById('viewOverview');
-      const viewWorkbench = document.getElementById('viewWorkbench');
-      const startTodayBtn = document.getElementById('startTodayBtn');
-      const jumpLogsBtn = document.getElementById('jumpLogsBtn');
-      const previewAllBtn = document.getElementById('previewAllBtn');
-
-      // Overview elements
-      const heroWeekBadgeEl = document.getElementById('heroWeekBadge');
-      const heroGreetingEl = document.getElementById('heroGreeting');
-      const heroSummaryEl = document.getElementById('heroSummary');
-      const donutRangeLabelEl = document.getElementById('donutRangeLabel');
-      const weeklyDonutArcEl = document.getElementById('weeklyDonutArc');
-      const donutPercentEl = document.getElementById('donutPercent');
-      const donutSubCountEl = document.getElementById('donutSubCount');
-      const legendDoneEl = document.getElementById('legendDone');
-      const legendRemainingEl = document.getElementById('legendRemaining');
-      const activeDaysBadgeEl = document.getElementById('activeDaysBadge');
-      const statLogsBigEl = document.getElementById('statLogsBig');
-      const statRemainingBigEl = document.getElementById('statRemainingBig');
-      const weekStampsEl = document.getElementById('weekStamps');
-      const tagBreakdownEl = document.getElementById('tagBreakdown');
-      const overviewTodoPreviewEl = document.getElementById('overviewTodoPreview');
-
-      // Workbench elements
       const todoCountEl = document.getElementById('todoCount');
       const todoForm = document.getElementById('todoForm');
       const todoInput = document.getElementById('todoInput');
@@ -1619,7 +817,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toastEl.classList.remove('show');
-        }, 2100);
+        }, 2000);
       }
 
       function pad2(n) {
@@ -1634,14 +832,6 @@
         return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
       }
 
-      function getGreeting(hour) {
-        if (hour < 6) return '夜深了，记得早点休息';
-        if (hour < 11) return '早安，翻开今天的手账吧';
-        if (hour < 14) return '午安，稳步推进今天的事';
-        if (hour < 18) return '下午好，保持专注节奏';
-        return '晚上好，来收尾今天的进度吧';
-      }
-
       function initDateHeader() {
         const now = new Date();
         const year = now.getFullYear();
@@ -1649,11 +839,8 @@
         const day = now.getDate();
         const weekday = WEEKDAYS[now.getDay()];
         const weekNum = getWeekNumber(now);
-        todayWeekday = weekday;
 
         dateMetaEl.textContent = `${year}年${month}月${day}日 · ${weekday} · 第 ${weekNum} 周`;
-        heroWeekBadgeEl.textContent = `第 ${weekNum} 周 · 暖纸效率手账`;
-        heroGreetingEl.textContent = getGreeting(now.getHours());
         logDaySelect.value = weekday;
 
         // Calculate Monday ~ Sunday range
@@ -1662,111 +849,16 @@
         mon.setDate(now.getDate() - diffToMon);
         const sun = new Date(mon);
         sun.setDate(mon.getDate() + 6);
-        const rangeStr = `${mon.getMonth() + 1}/${mon.getDate()} - ${sun.getMonth() + 1}/${sun.getDate()}`;
-        weekRangeTextEl.textContent = rangeStr;
-        donutRangeLabelEl.textContent = `${rangeStr} · 实时同步`;
+        weekRangeTextEl.textContent = `${mon.getMonth() + 1}/${mon.getDate()} - ${sun.getMonth() + 1}/${sun.getDate()}`;
       }
 
       function escapeHtml(str) {
-        return String(str)
+        return str
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
-      }
-
-      function switchView(viewName, focusTarget) {
-        currentView = viewName;
-        navTabs.forEach(tab => {
-          tab.classList.toggle('active', tab.getAttribute('data-view') === viewName);
-        });
-        viewOverview.classList.toggle('active', viewName === 'overview');
-        viewWorkbench.classList.toggle('active', viewName === 'workbench');
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-
-        if (viewName === 'workbench' && focusTarget) {
-          setTimeout(() => {
-            focusTarget.focus();
-          }, 180);
-        }
-      }
-
-      function renderOverview() {
-        const total = todos.length;
-        const done = todos.filter(t => t.completed).length;
-        const remaining = total - done;
-        const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-
-        // Donut ring
-        weeklyDonutArcEl.setAttribute('stroke-dasharray', DONUT_CIRCUMFERENCE.toFixed(2));
-        const offset = DONUT_CIRCUMFERENCE * (1 - pct / 100);
-        weeklyDonutArcEl.style.strokeDashoffset = offset.toFixed(2);
-        weeklyDonutArcEl.style.stroke = pct === 100 && total > 0 ? 'var(--sage)' : 'var(--terracotta)';
-
-        donutPercentEl.textContent = `${pct}%`;
-        donutSubCountEl.textContent = `已完成 ${done} / ${total} 项`;
-        legendDoneEl.textContent = `已完成 ${done}`;
-        legendRemainingEl.textContent = `待完成 ${remaining}`;
-
-        // Hero dynamic summary
-        if (total === 0) {
-          heroSummaryEl.innerHTML = `今天还没有安排待办，本周已记下 <strong>${logs.length} 条</strong> 工作进展。点击下方按钮，写下今天最重要的第一件事吧。`;
-        } else if (remaining === 0) {
-          heroSummaryEl.innerHTML = `太棒了！今日 <strong>${total} 项</strong> 待办已全部划掉，本周累计记录 <strong>${logs.length} 条</strong> 进展，可以去复盘或整理周报啦。`;
-        } else {
-          heroSummaryEl.innerHTML = `今天已完成 <strong>${done} 项</strong>，还有 <strong>${remaining} 项</strong> 待办等着你划掉；本周已写下 <strong>${logs.length} 条</strong> 工作记录。`;
-        }
-
-        // Stat 1: 7-day stamps
-        const loggedDays = new Set(logs.map(l => l.day));
-        activeDaysBadgeEl.textContent = `${loggedDays.size} / 7 天`;
-        statLogsBigEl.innerHTML = `${logs.length}<span>条本周记录</span>`;
-
-        weekStampsEl.innerHTML = WEEKDAYS_MON_FIRST.map(day => {
-          const hasLog = loggedDays.has(day);
-          const isToday = day === todayWeekday;
-          const shortLabel = day.replace('周', '');
-          return `
-            <div class="day-stamp ${hasLog ? 'has-log' : ''} ${isToday ? 'is-today' : ''}" title="${day}${hasLog ? '（已有记录）' : '（暂无记录）'}">
-              <span>${shortLabel}</span>
-              <span class="day-stamp-dot" aria-hidden="true"></span>
-            </div>
-          `;
-        }).join('');
-
-        // Stat 2: remaining + tag counts
-        statRemainingBigEl.innerHTML = `${remaining}<span>项待办未完</span>`;
-        const tagCounts = {};
-        TAG_LIST.forEach(t => { tagCounts[t] = 0; });
-        logs.forEach(l => {
-          if (tagCounts[l.tag] !== undefined) tagCounts[l.tag] += 1;
-        });
-
-        tagBreakdownEl.innerHTML = TAG_LIST.map(tag => {
-          const cls = TAG_CLASS[tag] || 'tag-progress';
-          return `<span class="mini-tag-chip ${cls}">${tag} ${tagCounts[tag]}</span>`;
-        }).join('');
-
-        // Stat 3: Quick todo preview (prioritize uncompleted, max 3)
-        if (todos.length === 0) {
-          overviewTodoPreviewEl.innerHTML = `<li class="preview-empty">暂无待办，点击「开始今天」添加</li>`;
-        } else {
-          const sorted = [
-            ...todos.filter(t => !t.completed),
-            ...todos.filter(t => t.completed)
-          ].slice(0, 3);
-
-          overviewTodoPreviewEl.innerHTML = sorted.map(item => `
-            <li class="preview-item ${item.completed ? 'completed' : ''}" data-preview-id="${escapeHtml(item.id)}" title="点击快速切换完成状态">
-              <span class="preview-check" aria-hidden="true">
-                ${item.completed ? '<svg width="10" height="10" viewBox="0 0 14 14" fill="none" stroke="#fffcf5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2.5 7.5 5.6 10.5 11.5 3.8"></polyline></svg>' : ''}
-              </span>
-              <span class="preview-text">${escapeHtml(item.text)}</span>
-            </li>
-          `).join('');
-        }
       }
 
       function renderTodos() {
@@ -1789,28 +881,27 @@
             currentFilter === 'completed'
               ? '还没有已完成的待办事项'
               : currentFilter === 'active'
-              ? '今日待办已全部划掉啦'
-              : '暂无待办事项，在上方写下第一笔吧';
+              ? '今日待办已全部清空'
+              : '暂无待办事项，在上方添加一条吧';
           todoListEl.innerHTML = `<li class="empty-state">${emptyText}</li>`;
-        } else {
-          todoListEl.innerHTML = visible
-            .map(
-              item => `
-              <li class="todo-item ${item.completed ? 'completed' : ''}" data-id="${escapeHtml(item.id)}" role="checkbox" aria-checked="${item.completed}" tabindex="0">
-                <span class="todo-checkbox" aria-hidden="true">
-                  <svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.6 10.5 11.5 3.8"></polyline></svg>
-                </span>
-                <div class="todo-content">
-                  <div class="todo-text">${escapeHtml(item.text)}</div>
-                </div>
-                <button type="button" class="todo-delete" data-delete-id="${escapeHtml(item.id)}" title="删除" aria-label="删除待办">✕</button>
-              </li>
-            `
-            )
-            .join('');
+          return;
         }
 
-        renderOverview();
+        todoListEl.innerHTML = visible
+          .map(
+            item => `
+            <li class="todo-item ${item.completed ? 'completed' : ''}" data-id="${escapeHtml(item.id)}" role="checkbox" aria-checked="${item.completed}" tabindex="0">
+              <span class="todo-checkbox" aria-hidden="true">
+                <svg viewBox="0 0 14 14"><polyline points="2.5 7.5 5.6 10.5 11.5 3.8"></polyline></svg>
+              </span>
+              <div class="todo-content">
+                <div class="todo-text">${escapeHtml(item.text)}</div>
+              </div>
+              <button type="button" class="todo-delete" data-delete-id="${escapeHtml(item.id)}" title="删除" aria-label="删除待办">✕</button>
+            </li>
+          `
+          )
+          .join('');
       }
 
       function renderLogs() {
@@ -1818,58 +909,30 @@
 
         if (logs.length === 0) {
           logListEl.innerHTML = `<div class="empty-state">本周还没有工作记录，随时记下你的进展吧</div>`;
-        } else {
-          logListEl.innerHTML = logs
-            .map(log => {
-              const tagCls = TAG_CLASS[log.tag] || 'tag-progress';
-              return `
-                <div class="log-card" data-log-id="${escapeHtml(log.id)}">
-                  <div class="log-card-top">
-                    <div class="log-badges">
-                      <span class="day-badge">${escapeHtml(log.day)}</span>
-                      <span class="tag-badge ${tagCls}">${escapeHtml(log.tag)}</span>
-                      <span class="log-time">${escapeHtml(log.time)}</span>
-                    </div>
-                    <div class="log-actions">
-                      <button type="button" class="log-delete" data-delete-log="${escapeHtml(log.id)}">删除</button>
-                    </div>
-                  </div>
-                  <div class="log-body">${escapeHtml(log.content)}</div>
-                </div>
-              `;
-            })
-            .join('');
+          return;
         }
 
-        renderOverview();
+        logListEl.innerHTML = logs
+          .map(log => {
+            const tagCls = TAG_CLASS[log.tag] || 'tag-progress';
+            return `
+              <div class="log-card" data-log-id="${escapeHtml(log.id)}">
+                <div class="log-card-top">
+                  <div class="log-badges">
+                    <span class="day-badge">${escapeHtml(log.day)}</span>
+                    <span class="tag-badge ${tagCls}">${escapeHtml(log.tag)}</span>
+                    <span class="log-time">${escapeHtml(log.time)}</span>
+                  </div>
+                  <div class="log-actions">
+                    <button type="button" class="log-delete" data-delete-log="${escapeHtml(log.id)}">删除</button>
+                  </div>
+                </div>
+                <div class="log-body">${escapeHtml(log.content)}</div>
+              </div>
+            `;
+          })
+          .join('');
       }
-
-      // Navigation events
-      navTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          switchView(tab.getAttribute('data-view'));
-        });
-      });
-
-      startTodayBtn.addEventListener('click', () => {
-        switchView('workbench', todoInput);
-        const remaining = todos.filter(t => !t.completed).length;
-        showToast(remaining > 0 ? `开始今天！还有 ${remaining} 项待办等你完成` : '新的一天开始啦，写下你的今日计划吧');
-      });
-
-      jumpLogsBtn.addEventListener('click', () => {
-        switchView('workbench', logInput);
-      });
-
-      previewAllBtn.addEventListener('click', () => {
-        switchView('workbench', todoInput);
-      });
-
-      overviewTodoPreviewEl.addEventListener('click', e => {
-        const item = e.target.closest('[data-preview-id]');
-        if (!item) return;
-        toggleTodo(item.getAttribute('data-preview-id'));
-      });
 
       // Todo events
       todoForm.addEventListener('submit', e => {
