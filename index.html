@@ -935,6 +935,447 @@
       background: #e0e7ff;
     }
 
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= WEEKLY REPORT EXPORT VIEW ================= */
+    .report-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .report-config-card,
+    .report-preview-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .report-config-card {
+      padding: 24px;
+    }
+
+    .report-config-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--brand-start), var(--brand-end), var(--done-main));
+    }
+
+    .report-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .report-card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .report-live-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--done-main);
+      background: var(--done-soft);
+      border: 1px solid var(--done-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .report-field {
+      margin-bottom: 14px;
+    }
+
+    .report-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .report-field .text-input {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .report-toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+
+    .report-toggle-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .report-toggle-item:hover {
+      background: #ffffff;
+      border-color: #c7d2fe;
+    }
+
+    .report-toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .report-toggle-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .report-toggle-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .switch-input {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background var(--transition);
+    }
+
+    .switch-input::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.22);
+      transition: transform var(--transition);
+    }
+
+    .switch-input:checked {
+      background: var(--brand-start);
+    }
+
+    .switch-input:checked::after {
+      transform: translateX(18px);
+    }
+
+    .btn-generate-report {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #059669 100%);
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      margin-bottom: 14px;
+    }
+
+    .btn-generate-report:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(79, 70, 229, 0.32);
+      filter: brightness(1.04);
+    }
+
+    .btn-generate-report:active {
+      transform: translateY(0);
+    }
+
+    .report-export-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .btn-export-action {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-export-copy {
+      border: 1.5px solid #c7d2fe;
+      background: #eef2ff;
+      color: var(--brand-start);
+    }
+
+    .btn-export-copy:hover {
+      background: #e0e7ff;
+    }
+
+    .btn-export-md {
+      border: 1.5px solid var(--todo-border);
+      background: var(--todo-soft);
+      color: var(--todo-main);
+    }
+
+    .btn-export-md:hover {
+      background: #dbeafe;
+    }
+
+    .btn-export-doc {
+      border: 1.5px solid var(--done-border);
+      background: var(--done-soft);
+      color: var(--done-main);
+    }
+
+    .btn-export-doc:hover {
+      background: #d1fae5;
+    }
+
+    .report-preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .preview-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+
+    .preview-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .preview-tab.active {
+      background: #ffffff;
+      color: var(--brand-start);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .preview-meta-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-stage {
+      padding: 22px;
+      background: #f8fafc;
+      min-height: 540px;
+      max-height: 760px;
+      overflow-y: auto;
+    }
+
+    .preview-pane {
+      display: none;
+    }
+
+    .preview-pane.active {
+      display: block;
+    }
+
+    .md-preview-pre {
+      margin: 0;
+      padding: 22px 24px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 16px;
+      font-family: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13.2px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Word A4-like Document Preview */
+    .word-paper {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #dbe2ea;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      padding: 36px 42px;
+      color: #1f2937;
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    }
+
+    .word-doc-header {
+      border-bottom: 2.5px solid #4f46e5;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .word-doc-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .word-doc-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: #6b7280;
+    }
+
+    .word-kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 13px;
+    }
+
+    .word-kpi-table th,
+    .word-kpi-table td {
+      border: 1px solid #d1d5db;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .word-kpi-table th {
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 700;
+    }
+
+    .word-kpi-table td {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .word-section {
+      margin-bottom: 22px;
+    }
+
+    .word-section-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #1e1b4b;
+      padding-left: 10px;
+      border-left: 4px solid #4f46e5;
+      margin-bottom: 10px;
+    }
+
+    .word-section-title.sec-done { border-left-color: var(--done-main); }
+    .word-section-title.sec-doing { border-left-color: var(--doing-main); }
+    .word-section-title.sec-log { border-left-color: var(--todo-main); }
+    .word-section-title.sec-next { border-left-color: var(--brand-end); }
+
+    .word-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #374151;
+    }
+
+    .word-list li {
+      padding: 6px 10px;
+      background: #f9fafb;
+      border-radius: 6px;
+      border: 1px solid #edf0f5;
+    }
+
+    .word-inline-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .word-empty-note {
+      font-size: 13px;
+      color: #9ca3af;
+      font-style: italic;
+      padding: 6px 0;
+    }
+
+    .word-doc-footer {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px dashed #d1d5db;
+      font-size: 11.5px;
+      color: #9ca3af;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .log-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.25fr;
@@ -1102,8 +1543,12 @@
       }
       .kpi-grid,
       .kanban-board,
-      .log-grid {
+      .log-grid,
+      .report-layout {
         grid-template-columns: 1fr;
+      }
+      .word-paper {
+        padding: 24px 20px;
       }
     }
 
@@ -1148,6 +1593,7 @@
         <nav class="view-switcher" aria-label="视图切换">
           <button type="button" class="view-tab active" data-view="overview">数据概览</button>
           <button type="button" class="view-tab" data-view="kanban">敏捷看板</button>
+          <button type="button" class="view-tab" data-view="report">周报导出</button>
         </nav>
 
         <div class="top-progress-chip" aria-label="任务完成率">
@@ -1186,6 +1632,9 @@
             </button>
             <button type="button" class="btn-secondary-pill" id="goLogsBtn">
               本周工作记录 (<span id="overviewLogCount">0</span>)
+            </button>
+            <button type="button" class="btn-secondary-pill" id="goReportBtn">
+              一键生成周报
             </button>
           </div>
         </div>
@@ -1334,7 +1783,10 @@
             <span class="count-pill" id="logCount">0</span>
             <span class="brand-meta" id="weekRangeText"></span>
           </div>
-          <button type="button" class="btn-ghost" id="copySummaryBtn">复制本周周报</button>
+          <div class="panel-actions">
+            <button type="button" class="btn-ghost" id="copySummaryBtn">复制本周周报</button>
+            <button type="button" class="btn-ghost" id="openReportPanelBtn">周报导出面板 →</button>
+          </div>
         </div>
 
         <div class="log-grid">
@@ -1370,6 +1822,107 @@
           <div class="log-list" id="logList"></div>
         </div>
       </section>
+    </section>
+
+    <!-- ================= VIEW 3: 周报一键导出面板 ================= -->
+    <section class="view-section" id="viewReport" aria-label="周报一键导出面板">
+      <div class="report-layout">
+        <!-- Left: Configuration & Actions -->
+        <aside class="report-config-card">
+          <div class="report-card-head">
+            <h2 class="report-card-title">周报一键导出</h2>
+            <span class="report-live-pill" id="reportLiveStats">0 任务 · 0 记录</span>
+          </div>
+
+          <div class="report-field">
+            <label for="reportTitleInput">周报标题</label>
+            <input
+              type="text"
+              id="reportTitleInput"
+              class="text-input"
+              placeholder="例如：2026年第52周工作周报"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="report-field">
+            <label for="reportRangeInput">统计周期</label>
+            <input
+              type="text"
+              id="reportRangeInput"
+              class="text-input"
+              placeholder="例如：12/21 - 12/27"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="report-toggle-list">
+            <label class="report-toggle-item">
+              <span class="report-toggle-text">
+                <span class="report-toggle-title">包含看板任务进展</span>
+                <span class="report-toggle-desc">自动汇总「已完成」与「进行中」卡片</span>
+              </span>
+              <input type="checkbox" id="optIncludeTasks" class="switch-input" checked />
+            </label>
+
+            <label class="report-toggle-item">
+              <span class="report-toggle-text">
+                <span class="report-toggle-title">包含本周工作记录</span>
+                <span class="report-toggle-desc">按分类与星期整理本周全部记录</span>
+              </span>
+              <input type="checkbox" id="optIncludeLogs" class="switch-input" checked />
+            </label>
+
+            <label class="report-toggle-item">
+              <span class="report-toggle-text">
+                <span class="report-toggle-title">自动生成下周重点计划</span>
+                <span class="report-toggle-desc">基于剩余「进行中」与「待办」任务排序生成</span>
+              </span>
+              <input type="checkbox" id="optIncludeNextWeek" class="switch-input" checked />
+            </label>
+          </div>
+
+          <button type="button" class="btn-generate-report" id="generateReportBtn">
+            <span>一键生成本周周报</span>
+          </button>
+
+          <div class="report-export-actions">
+            <button type="button" class="btn-export-action btn-export-copy" id="copyReportMdBtn">
+              复制 Markdown
+            </button>
+            <button type="button" class="btn-export-action btn-export-md" id="exportMdBtn">
+              导出 .md 文件
+            </button>
+            <button type="button" class="btn-export-action btn-export-doc" id="exportDocBtn">
+              导出 Word (.doc) 文件
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right: Dual Preview Panel -->
+        <div class="report-preview-card">
+          <div class="report-preview-header">
+            <div class="preview-switcher" role="tablist" aria-label="周报预览模式">
+              <button type="button" class="preview-tab active" data-preview="md" role="tab" aria-selected="true">
+                Markdown 预览
+              </button>
+              <button type="button" class="preview-tab" data-preview="word" role="tab" aria-selected="false">
+                Word 文档预览
+              </button>
+            </div>
+            <span class="preview-meta-text" id="reportMetaStats">等待生成...</span>
+          </div>
+
+          <div class="preview-stage">
+            <div class="preview-pane active" id="previewPaneMd">
+              <pre class="md-preview-pre" id="reportMdPreview"></pre>
+            </div>
+            <div class="preview-pane" id="previewPaneWord">
+              <article class="word-paper" id="reportWordPreview"></article>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1456,9 +2009,34 @@
       const viewTabs = document.querySelectorAll('.view-tab');
       const viewOverview = document.getElementById('viewOverview');
       const viewKanban = document.getElementById('viewKanban');
+      const viewReport = document.getElementById('viewReport');
       const focusNowBtn = document.getElementById('focusNowBtn');
       const goLogsBtn = document.getElementById('goLogsBtn');
+      const goReportBtn = document.getElementById('goReportBtn');
+      const openReportPanelBtn = document.getElementById('openReportPanelBtn');
       const overviewLogCountEl = document.getElementById('overviewLogCount');
+
+      // Weekly Report Export Panel elements
+      const reportTitleInput = document.getElementById('reportTitleInput');
+      const reportRangeInput = document.getElementById('reportRangeInput');
+      const optIncludeTasks = document.getElementById('optIncludeTasks');
+      const optIncludeLogs = document.getElementById('optIncludeLogs');
+      const optIncludeNextWeek = document.getElementById('optIncludeNextWeek');
+      const generateReportBtn = document.getElementById('generateReportBtn');
+      const copyReportMdBtn = document.getElementById('copyReportMdBtn');
+      const exportMdBtn = document.getElementById('exportMdBtn');
+      const exportDocBtn = document.getElementById('exportDocBtn');
+      const reportLiveStatsEl = document.getElementById('reportLiveStats');
+      const reportMetaStatsEl = document.getElementById('reportMetaStats');
+      const previewTabs = document.querySelectorAll('.preview-tab');
+      const previewPaneMd = document.getElementById('previewPaneMd');
+      const previewPaneWord = document.getElementById('previewPaneWord');
+      const reportMdPreviewEl = document.getElementById('reportMdPreview');
+      const reportWordPreviewEl = document.getElementById('reportWordPreview');
+
+      let currentReportMd = '';
+      let currentReportWordDoc = '';
+      let currentWeekNum = 1;
 
       const donutDoingArc = document.getElementById('donutDoingArc');
       const donutDoneArc = document.getElementById('donutDoneArc');
@@ -1541,6 +2119,7 @@
         const day = now.getDate();
         const weekday = WEEKDAYS[now.getDay()];
         const weekNum = getWeekNumber(now);
+        currentWeekNum = weekNum;
 
         dateMetaEl.textContent = `${year}年${month}月${day}日 · ${weekday} · 第 ${weekNum} 周`;
         sprintBadgeEl.textContent = `SPRINT W${weekNum}`;
@@ -1561,6 +2140,13 @@
         const range = `${mon.getMonth() + 1}/${mon.getDate()} - ${sun.getMonth() + 1}/${sun.getDate()}`;
         weekRangeTextEl.textContent = range;
         donutRangeLabelEl.textContent = `${range} · 三列状态实时同步`;
+
+        if (!reportTitleInput.value.trim()) {
+          reportTitleInput.value = `${year}年第${weekNum}周工作周报`;
+        }
+        if (!reportRangeInput.value.trim()) {
+          reportRangeInput.value = range;
+        }
       }
 
       function escapeHtml(str) {
@@ -1578,6 +2164,10 @@
         });
         viewOverview.classList.toggle('active', viewName === 'overview');
         viewKanban.classList.toggle('active', viewName === 'kanban');
+        viewReport.classList.toggle('active', viewName === 'report');
+        if (viewName === 'report') {
+          compileWeeklyReport(false);
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (focusEl) {
           setTimeout(() => focusEl.focus(), 180);
@@ -1720,9 +2310,306 @@
           .join('');
       }
 
+      function compileWeeklyReport(notify) {
+        const now = new Date();
+        const genTime = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+        const title = reportTitleInput.value.trim() || `${now.getFullYear()}年第${currentWeekNum}周工作周报`;
+        const range = reportRangeInput.value.trim() || weekRangeTextEl.textContent || '本周';
+        const includeTasks = optIncludeTasks.checked;
+        const includeLogs = optIncludeLogs.checked;
+        const includeNextWeek = optIncludeNextWeek.checked;
+
+        const prioOrder = { high: 0, normal: 1, idea: 2 };
+        const sortByPrio = (a, b) => (prioOrder[a.priority] ?? 1) - (prioOrder[b.priority] ?? 1);
+
+        const doneItems = todos.filter(t => t.status === 'done').sort(sortByPrio);
+        const doingItems = todos.filter(t => t.status === 'doing').sort(sortByPrio);
+        const todoItems = todos.filter(t => t.status === 'todo').sort(sortByPrio);
+        const total = todos.length;
+        const pct = total === 0 ? 0 : Math.round((doneItems.length / total) * 100);
+
+        reportLiveStatsEl.textContent = `${total} 任务 · ${logs.length} 记录`;
+
+        // Build Markdown
+        const md = [];
+        md.push(`# ${title}`);
+        md.push('');
+        md.push(`> **统计周期**：${range} ｜ **任务完成率**：${pct}%（${doneItems.length}/${total}） ｜ **工作记录**：${logs.length} 条`);
+        md.push('');
+        md.push('## 一、本周数据概览');
+        md.push('');
+        md.push('| 指标 | 数量 |');
+        md.push('| --- | ---: |');
+        md.push(`| 已完成交付 | ${doneItems.length} 项 |`);
+        md.push(`| 进行中推进 | ${doingItems.length} 项 |`);
+        md.push(`| 待办队列 | ${todoItems.length} 项 |`);
+        md.push(`| 任务完成率 | ${pct}% |`);
+        md.push(`| 本周工作记录 | ${logs.length} 条 |`);
+        md.push('');
+
+        let sectionIdx = 2;
+        const cnNums = ['一', '二', '三', '四', '五', '六'];
+        const nextCn = () => cnNums[sectionIdx++ - 1] || String(sectionIdx - 1);
+
+        if (includeTasks) {
+          md.push(`## ${nextCn()}、本周已完成交付`);
+          md.push('');
+          if (doneItems.length > 0) {
+            doneItems.forEach((item, idx) => {
+              const prioLabel = (PRIO_META[item.priority] || PRIO_META.normal).label;
+              md.push(`${idx + 1}. [${prioLabel}] ${item.text}`);
+            });
+          } else {
+            md.push('- 本周暂无已完成交付的任务卡片。');
+          }
+          md.push('');
+
+          md.push(`## ${nextCn()}、本周进行中事项`);
+          md.push('');
+          if (doingItems.length > 0) {
+            doingItems.forEach((item, idx) => {
+              const prioLabel = (PRIO_META[item.priority] || PRIO_META.normal).label;
+              md.push(`${idx + 1}. [${prioLabel}] ${item.text}`);
+            });
+          } else {
+            md.push('- 当前暂无正在推进中的任务卡片。');
+          }
+          md.push('');
+        }
+
+        if (includeLogs) {
+          md.push(`## ${nextCn()}、本周工作记录`);
+          md.push('');
+          if (logs.length > 0) {
+            logs.forEach(item => {
+              md.push(`- **${item.day} · [${item.tag}]**（${item.time}）${item.content}`);
+            });
+          } else {
+            md.push('- 本周暂无工作记录。');
+          }
+          md.push('');
+        }
+
+        const nextWeekItems = [...doingItems, ...todoItems];
+        if (includeNextWeek) {
+          md.push(`## ${nextCn()}、下周重点计划`);
+          md.push('');
+          if (nextWeekItems.length > 0) {
+            nextWeekItems.forEach((item, idx) => {
+              const prioLabel = (PRIO_META[item.priority] || PRIO_META.normal).label;
+              const statusTag = item.status === 'doing' ? '延续推进' : '计划启动';
+              md.push(`${idx + 1}. [${statusTag} · ${prioLabel}] ${item.text}`);
+            });
+          } else {
+            md.push('- 当前所有看板任务已全部闭环，下周将开启新一轮冲刺规划。');
+          }
+          md.push('');
+        }
+
+        md.push(`---`);
+        md.push(`*由「个人效率工作台」自动生成于 ${genTime}*`);
+
+        currentReportMd = md.join('\n');
+        reportMdPreviewEl.textContent = currentReportMd;
+
+        // Build Word Preview HTML (reused for both on-page Word preview and .doc Blob export)
+        let wSecIdx = 2;
+        const nextWordCn = () => cnNums[wSecIdx++ - 1] || String(wSecIdx - 1);
+
+        const renderWordTaskList = (items, emptyText, extraStatus) => {
+          if (items.length === 0) {
+            return `<div class="word-empty-note">${escapeHtml(emptyText)}</div>`;
+          }
+          return `<ul class="word-list">${items
+            .map((item, idx) => {
+              const prio = PRIO_META[item.priority] || PRIO_META.normal;
+              const badgeColor =
+                item.priority === 'high'
+                  ? 'background:#ffe4e6;color:#e11d48;'
+                  : item.priority === 'idea'
+                  ? 'background:#ede9fe;color:#7c3aed;'
+                  : 'background:#dbeafe;color:#2563eb;';
+              const statusBadge = extraStatus
+                ? `<span class="word-inline-badge" style="${
+                    item.status === 'doing'
+                      ? 'background:#fff7ed;color:#ea580c;'
+                      : 'background:#eff6ff;color:#2563eb;'
+                  }">${item.status === 'doing' ? '延续推进' : '计划启动'}</span>`
+                : '';
+              return `<li>${idx + 1}. ${statusBadge}<span class="word-inline-badge" style="${badgeColor}">${escapeHtml(prio.label)}</span>${escapeHtml(item.text)}</li>`;
+            })
+            .join('')}</ul>`;
+        };
+
+        const renderWordLogList = () => {
+          if (logs.length === 0) {
+            return `<div class="word-empty-note">本周暂无工作记录。</div>`;
+          }
+          const tagStyleMap = {
+            '进展': 'background:#dbeafe;color:#2563eb;',
+            '产出': 'background:#d1fae5;color:#059669;',
+            '会议': 'background:#fef3c7;color:#d97706;',
+            '复盘': 'background:#ede9fe;color:#7c3aed;'
+          };
+          return `<ul class="word-list">${logs
+            .map(item => {
+              const tStyle = tagStyleMap[item.tag] || tagStyleMap['进展'];
+              return `<li><strong>${escapeHtml(item.day)}</strong> <span class="word-inline-badge" style="${tStyle}">${escapeHtml(item.tag)}</span><span style="color:#6b7280;font-size:12px;margin-right:6px;">(${escapeHtml(item.time)})</span>${escapeHtml(item.content)}</li>`;
+            })
+            .join('')}</ul>`;
+        };
+
+        let wordSectionsHtml = '';
+        if (includeTasks) {
+          wordSectionsHtml += `
+            <div class="word-section">
+              <div class="word-section-title sec-done">${nextWordCn()}、本周已完成交付（${doneItems.length}）</div>
+              ${renderWordTaskList(doneItems, '本周暂无已完成交付的任务卡片。', false)}
+            </div>
+            <div class="word-section">
+              <div class="word-section-title sec-doing">${nextWordCn()}、本周进行中事项（${doingItems.length}）</div>
+              ${renderWordTaskList(doingItems, '当前暂无正在推进中的任务卡片。', false)}
+            </div>
+          `;
+        }
+        if (includeLogs) {
+          wordSectionsHtml += `
+            <div class="word-section">
+              <div class="word-section-title sec-log">${nextWordCn()}、本周工作记录（${logs.length}）</div>
+              ${renderWordLogList()}
+            </div>
+          `;
+        }
+        if (includeNextWeek) {
+          wordSectionsHtml += `
+            <div class="word-section">
+              <div class="word-section-title sec-next">${nextWordCn()}、下周重点计划（${nextWeekItems.length}）</div>
+              ${renderWordTaskList(nextWeekItems, '当前所有看板任务已全部闭环，下周将开启新一轮冲刺规划。', true)}
+            </div>
+          `;
+        }
+
+        const wordInnerHtml = `
+          <div class="word-doc-header">
+            <div class="word-doc-title">${escapeHtml(title)}</div>
+            <div class="word-doc-meta">
+              <span>统计周期：${escapeHtml(range)}</span>
+              <span>敏捷冲刺：SPRINT W${currentWeekNum}</span>
+              <span>生成时间：${escapeHtml(genTime)}</span>
+            </div>
+          </div>
+
+          <div class="word-section">
+            <div class="word-section-title">一、本周数据概览</div>
+            <table class="word-kpi-table">
+              <thead>
+                <tr>
+                  <th>已完成交付</th>
+                  <th>进行中推进</th>
+                  <th>待办队列</th>
+                  <th>任务完成率</th>
+                  <th>工作记录</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="color:#059669;">${doneItems.length}</td>
+                  <td style="color:#ea580c;">${doingItems.length}</td>
+                  <td style="color:#2563eb;">${todoItems.length}</td>
+                  <td style="color:#4f46e5;">${pct}%</td>
+                  <td>${logs.length}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${wordSectionsHtml}
+
+          <div class="word-doc-footer">
+            <span>个人效率工作台 · 彩色敏捷看板</span>
+            <span>导出时间：${escapeHtml(genTime)}</span>
+          </div>
+        `;
+
+        reportWordPreviewEl.innerHTML = wordInnerHtml;
+
+        currentReportWordDoc = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #1f2937; line-height: 1.65; margin: 28px 36px; }
+    .word-doc-header { border-bottom: 2.5px solid #4f46e5; padding-bottom: 12px; margin-bottom: 20px; }
+    .word-doc-title { font-size: 22pt; font-weight: bold; color: #111827; margin-bottom: 6px; }
+    .word-doc-meta { font-size: 10pt; color: #6b7280; }
+    .word-doc-meta span { margin-right: 16px; }
+    .word-kpi-table { width: 100%; border-collapse: collapse; margin: 10px 0 20px; font-size: 10.5pt; }
+    .word-kpi-table th, .word-kpi-table td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
+    .word-kpi-table th { background: #eef2ff; color: #3730a3; font-weight: bold; }
+    .word-kpi-table td { font-size: 13pt; font-weight: bold; }
+    .word-section { margin-bottom: 18px; }
+    .word-section-title { font-size: 13pt; font-weight: bold; color: #1e1b4b; border-left: 4px solid #4f46e5; padding-left: 8px; margin-bottom: 8px; }
+    .word-list { list-style: none; padding-left: 0; margin: 0; font-size: 10.5pt; }
+    .word-list li { margin-bottom: 6px; padding: 5px 8px; background: #f9fafb; border: 1px solid #e5e7eb; }
+    .word-inline-badge { display: inline-block; font-size: 9pt; font-weight: bold; padding: 1px 6px; margin-right: 6px; }
+    .word-empty-note { font-size: 10pt; color: #9ca3af; font-style: italic; }
+    .word-doc-footer { margin-top: 24px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 9pt; color: #9ca3af; }
+  </style>
+</head>
+<body>
+${wordInnerHtml}
+</body>
+</html>`;
+
+        reportMetaStatsEl.textContent = `已实时同步 · ${currentReportMd.length} 字`;
+        if (notify) {
+          showToast('已一键生成最新本周周报');
+        }
+      }
+
+      async function copyTextToClipboard(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg);
+        }
+      }
+
+      function downloadBlobFile(content, mimeType, filename) {
+        const blob = new Blob(['\uFEFF' + content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function getSafeReportFilename(ext) {
+        const now = new Date();
+        const stamp = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+        const rawTitle = (reportTitleInput.value.trim() || `本周周报_W${currentWeekNum}`)
+          .replace(/[\\/:*?"<>|]+/g, '_')
+          .slice(0, 48);
+        return `${rawTitle}_${stamp}.${ext}`;
+      }
+
       function renderAll() {
         renderKanbanAndOverview();
         renderLogs();
+        compileWeeklyReport(false);
       }
 
       // View switching
@@ -1738,6 +2625,55 @@
 
       goLogsBtn.addEventListener('click', () => {
         switchView('kanban', logInput);
+      });
+
+      goReportBtn.addEventListener('click', () => {
+        switchView('report');
+        compileWeeklyReport(true);
+      });
+
+      openReportPanelBtn.addEventListener('click', () => {
+        switchView('report');
+        compileWeeklyReport(true);
+      });
+
+      previewTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const mode = tab.getAttribute('data-preview');
+          previewTabs.forEach(t => {
+            const isActive = t === tab;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          });
+          previewPaneMd.classList.toggle('active', mode === 'md');
+          previewPaneWord.classList.toggle('active', mode === 'word');
+        });
+      });
+
+      [reportTitleInput, reportRangeInput, optIncludeTasks, optIncludeLogs, optIncludeNextWeek].forEach(el => {
+        el.addEventListener('input', () => compileWeeklyReport(false));
+        el.addEventListener('change', () => compileWeeklyReport(false));
+      });
+
+      generateReportBtn.addEventListener('click', () => {
+        compileWeeklyReport(true);
+      });
+
+      copyReportMdBtn.addEventListener('click', () => {
+        if (!currentReportMd) compileWeeklyReport(false);
+        copyTextToClipboard(currentReportMd, '已复制 Markdown 周报到剪贴板');
+      });
+
+      exportMdBtn.addEventListener('click', () => {
+        if (!currentReportMd) compileWeeklyReport(false);
+        downloadBlobFile(currentReportMd, 'text/markdown;charset=utf-8', getSafeReportFilename('md'));
+        showToast('已导出 Markdown (.md) 周报文件');
+      });
+
+      exportDocBtn.addEventListener('click', () => {
+        if (!currentReportWordDoc) compileWeeklyReport(false);
+        downloadBlobFile(currentReportWordDoc, 'application/msword;charset=utf-8', getSafeReportFilename('doc'));
+        showToast('已导出 Word (.doc) 周报文件');
       });
 
       document.querySelectorAll('.kpi-card').forEach(card => {
